@@ -322,11 +322,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795877543,
-        "narHash": "sha256-FX0B7cY9SwVmWWtWLDLp0uBI1lYP5UaulxeYvAi/mSc=",
+        "lastModified": 1795888833,
+        "narHash": "sha256-V9LboCVzTZw/Yw31qN92EZa3cZQ/wl1Is3ZWWIP/Kf8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "7a75b487cce7a8a9f7175a7d026ebd341717eda2",
+        "rev": "fc31d67554879bb5690c718a384fa40dd1b46cb4",
         "type": "github"
       },
       "original": {
