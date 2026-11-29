@@ -433,29 +433,6 @@
         "type": "github"
       }
     },
-    "nix-secure-enclave-key": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794766401,
-        "narHash": "sha256-Ucnkzk4be96iyvxe4+uvZjgqx0t5RqX2Ik1jhtUpb5U=",
-        "owner": "ryoppippi",
-        "repo": "nix-secure-enclave-key",
-        "rev": "7f16b68e309c7e920cb034a6ce00eafd74cad504",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ryoppippi",
-        "repo": "nix-secure-enclave-key",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795866654,
@@ -515,6 +492,22 @@
       "original": {
         "owner": "nixos",
         "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1793977579,
+        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -587,13 +580,34 @@
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nix-index-database": "nix-index-database",
-        "nix-secure-enclave-key": "nix-secure-enclave-key",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-gifski": "nixpkgs-gifski",
         "nvimx": "nvimx",
         "omniwm": "omniwm",
+        "secure-enclave-key": "secure-enclave-key",
         "t3-limits": "t3-limits",
         "treefmt-nix": "treefmt-nix_2"
+      }
+    },
+    "secure-enclave-key": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1795994885,
+        "narHash": "sha256-JcNc/pLI7jRU4VSXTOSn42GUnoRaPl9aMRVafPXhQcA=",
+        "owner": "x-ryoppippi",
+        "repo": "secure-enclave-key",
+        "rev": "f064ae8e021ea82d33b9455209c6b7e068334c54",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-ryoppippi",
+        "repo": "secure-enclave-key",
+        "type": "github"
       }
     },
     "systems": {

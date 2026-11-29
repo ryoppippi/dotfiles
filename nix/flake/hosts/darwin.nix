@@ -5,7 +5,7 @@ let
     nix-darwin
     nix-homebrew
     home-manager
-    nix-secure-enclave-key
+    secure-enclave-key
     fish-na
     nix-index-database
     agent-skills
@@ -77,7 +77,7 @@ in
             in
             {
               imports = [
-                nix-secure-enclave-key.homeManagerModules.default
+                secure-enclave-key.homeManagerModules.default
 
                 agent-skills.homeManagerModules.default
                 inputs.nvimx.homeModules.nvimx
@@ -112,7 +112,7 @@ in
                 })
               ];
 
-              programs.nix-secure-enclave-key = {
+              programs.secure-enclave-key = {
                 enable = true; # Install the package and configure SSH/Git integration.
                 identities = {
                   git-signing = {

@@ -43,10 +43,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-secure-enclave-key = {
-      url = "github:ryoppippi/nix-secure-enclave-key";
+    # nixpkgs is not followed, so the package comes from the ryoppippi.cachix.org build.
+    secure-enclave-key = {
+      url = "github:x-ryoppippi/secure-enclave-key";
       inputs.flake-parts.follows = "flake-parts";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-bun = {
