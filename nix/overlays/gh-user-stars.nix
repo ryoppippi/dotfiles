@@ -1,7 +1,7 @@
 final: _prev: {
   gh-user-stars = final.stdenv.mkDerivation rec {
     pname = "gh-user-stars";
-    version = "unstable-2024-05-19";
+    version = "0-unstable-2021-11-15";
 
     src = final.fetchFromGitHub {
       owner = "korosuke613";
