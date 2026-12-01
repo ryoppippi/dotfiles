@@ -317,7 +317,7 @@ in
       "anomalyco/tap"
       "ardia-browser/tap"
       "arto-app/tap"
-      "x-ryoppippi/tap"
+      "dupinapp/tap"
     ];
 
     brews = [
@@ -339,6 +339,7 @@ in
       "cotypist"
       "cloudflare-warp"
       "discord"
+      "dupinapp/tap/dupin@nightly"
       "ghostty"
       "google-chrome"
       "google-drive"
@@ -351,7 +352,6 @@ in
       "steam"
       "t3-code@nightly"
       "telegram"
-      "x-ryoppippi/tap/dupin@nightly"
     ];
 
     masApps = {
