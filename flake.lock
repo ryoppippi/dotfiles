@@ -591,11 +591,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795994885,
-        "narHash": "sha256-JcNc/pLI7jRU4VSXTOSn42GUnoRaPl9aMRVafPXhQcA=",
+        "lastModified": 1795996522,
+        "narHash": "sha256-7Hop7aJE81+qRNHY+fWw/soUTI8idQAnGUiz203Lk3Y=",
         "owner": "x-ryoppippi",
         "repo": "secure-enclave-key",
-        "rev": "f064ae8e021ea82d33b9455209c6b7e068334c54",
+        "rev": "0532b6d9631b79c30c948c66cf2ecb58909d3ccd",
         "type": "github"
       },
       "original": {
