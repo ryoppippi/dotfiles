@@ -16,11 +16,6 @@
       treefmt = lib.getExe config.treefmt.build.wrapper;
       git = lib.getExe pkgs.git;
       nvimLock = config.apps.nvim-lock.program;
-      nvimLockOutputs = map (name: "nvim/nvimx-lock/${name}") [
-        "plugins.json"
-        "flake.nix"
-        "flake.lock"
-      ];
       # Re-locks the Neovim plugins when a staged change touches a plugin spec.
       # The offline `--check` keeps the network-bound lock to the commits that
       # really add, drop or re-pin a plugin; existing pins stay put. A failure
@@ -29,6 +24,7 @@
       nvimRelock = toString (
         writeNu "nvim-relock" ''
           const NVIM_SPEC_PATTERN = '^nvim/lua/plugin/'
+          const NVIMX_LOCK_OUTPUTS = ['plugins.json', 'flake.nix', 'flake.lock']
 
           def main [--check] {
             # Without DOTFILES_DIR the app locks the main checkout, not this worktree.
@@ -65,7 +61,12 @@
             if $lock.exit_code != 0 {
               print --stderr $lock.stderr
               print --stderr "warning: nvimx-lock failed; run 'nix run .#nvim-lock' manually"
+              return
             }
+
+            # hk stages nothing for a step that was given no files, as in a
+            # commit that only deletes a spec, so the lock is staged here.
+            ^${git} add ...($NVIMX_LOCK_OUTPUTS | each {|name| 'nvim/nvimx-lock' | path join $name })
           }
         ''
       );
@@ -139,7 +140,12 @@
             nvim-lock = {
               check = "${nvimRelock} --check";
               fix = nvimRelock;
-              stage = nvimLockOutputs;
+              # Its own `git add` must not race hk staging other steps' fixes.
+              depends = [
+                "treefmt"
+                "deadnix"
+                "statix"
+              ];
             };
             gitleaks = {
               depends = [
