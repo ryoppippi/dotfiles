@@ -14,21 +14,6 @@
       oxfmt = lib.getExe pkgs.oxfmt;
       renovateConfigValidator = lib.getExe' pkgs.renovate "renovate-config-validator";
       treefmt = lib.getExe config.treefmt.build.wrapper;
-      # statix checks one path per run; checking only the staged files keeps
-      # existing findings elsewhere from blocking unrelated commits.
-      statixFiles = lib.getExe (
-        pkgs.writeShellApplication {
-          name = "statix-files";
-          runtimeInputs = [ pkgs.statix ];
-          text = ''
-            status=0
-            for file in "$@"; do
-              statix check --format errfmt "$file" || status=1
-            done
-            exit "$status"
-          '';
-        }
-      );
     in
     {
       treefmt = {
@@ -94,7 +79,7 @@
             };
             statix = {
               glob = "**/*.nix";
-              check = "${statixFiles} {{files}}";
+              check = "${lib.getExe pkgs.statix} check --format errfmt";
             };
             gitleaks = {
               depends = [ "treefmt" ];
