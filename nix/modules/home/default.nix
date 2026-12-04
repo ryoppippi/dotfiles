@@ -9,6 +9,7 @@
   agentSkillsLib ? null,
   skillRegistry ? null,
   local-skills ? null,
+  repoHooksShellHook,
   ...
 }:
 let
@@ -20,9 +21,14 @@ in
     # Common packages
     ./packages.nix
 
-    # Git hooks for auto-switching nix config and treefmt on pre-commit
+    # Git hooks: hk on pre-commit, auto-switching nix config after commits
     (import ./git-hooks.nix {
-      inherit pkgs lib dotfilesDir;
+      inherit
+        pkgs
+        lib
+        dotfilesDir
+        repoHooksShellHook
+        ;
     })
 
     # Agent skills for Claude Code (skills from flake inputs)

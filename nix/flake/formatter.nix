@@ -14,6 +14,61 @@
       oxfmt = lib.getExe pkgs.oxfmt;
       renovateConfigValidator = lib.getExe' pkgs.renovate "renovate-config-validator";
       treefmt = lib.getExe config.treefmt.build.wrapper;
+      git = lib.getExe pkgs.git;
+      nvimLock = config.apps.nvim-lock.program;
+      nvimLockOutputs = map (name: "nvim/nvimx-lock/${name}") [
+        "plugins.json"
+        "flake.nix"
+        "flake.lock"
+      ];
+      # Re-locks the Neovim plugins when a staged change touches a plugin spec.
+      # The offline `--check` keeps the network-bound lock to the commits that
+      # really add, drop or re-pin a plugin; existing pins stay put. A failure
+      # only warns: a plugin missing from the lock is simply absent until the
+      # next run.
+      nvimRelock = toString (
+        writeNu "nvim-relock" ''
+          const NVIM_SPEC_PATTERN = '^nvim/lua/plugin/'
+
+          def main [--check] {
+            # Without DOTFILES_DIR the app locks the main checkout, not this worktree.
+            $env.DOTFILES_DIR = ^${git} rev-parse --show-toplevel | str trim
+
+            if $check {
+              exec ${nvimLock} --check
+            }
+
+            # hk hands steps no deleted files, but dropping a spec file drops
+            # its plugin from the lock, so the staged paths are read here.
+            let specs = ^${git} diff --cached --name-only --diff-filter=ACMRD
+              | lines
+              | where {|path| $path =~ $NVIM_SPEC_PATTERN }
+            if ($specs | is-empty) {
+              return
+            }
+
+            let result = do { ^${nvimLock} --check } | complete
+            if $result.exit_code == 0 {
+              return
+            }
+
+            # Exit 1 also covers extraction failures; only a stale lock ends with
+            # the refresh hint, and anything else would fail the real lock the same way.
+            if not ($result.stderr | str contains 'without --check to refresh') {
+              print --stderr $result.stderr
+              print --stderr "warning: nvimx-lock --check failed; see the output above"
+              return
+            }
+
+            print 'Neovim plugin lock is stale. Re-locking with nvimx...'
+            let lock = do { ^${nvimLock} } | complete
+            if $lock.exit_code != 0 {
+              print --stderr $lock.stderr
+              print --stderr "warning: nvimx-lock failed; run 'nix run .#nvim-lock' manually"
+            }
+          }
+        ''
+      );
     in
     {
       treefmt = {
@@ -81,8 +136,16 @@
               glob = "**/*.nix";
               check = "${lib.getExe pkgs.statix} check --format errfmt";
             };
+            nvim-lock = {
+              check = "${nvimRelock} --check";
+              fix = nvimRelock;
+              stage = nvimLockOutputs;
+            };
             gitleaks = {
-              depends = [ "treefmt" ];
+              depends = [
+                "treefmt"
+                "nvim-lock"
+              ];
               check = "${gitleaks} git --pre-commit --staged --redact=100 --verbose --no-color --no-banner";
             };
           };
