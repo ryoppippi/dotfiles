@@ -227,9 +227,7 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": [
-          "git-hooks"
-        ],
+        "git-hooks": "git-hooks",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -255,6 +253,7 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
+          "gh-nippou",
           "nixpkgs"
         ]
       },
@@ -269,6 +268,22 @@
       "original": {
         "owner": "cachix",
         "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "hk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796310480,
+        "narHash": "sha256-KWrqYynolO7cvvqllx7fghaeuw/FdN1sfQBlAYX1e08=",
+        "owner": "jdx",
+        "repo": "hk",
+        "rev": "79931d1a72a0e20529e3dd1ab0c7979b6b41d0bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jdx",
+        "repo": "hk",
         "type": "github"
       }
     },
@@ -492,6 +507,22 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1793977579,
         "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
         "owner": "NixOS",
@@ -557,6 +588,25 @@
         "type": "github"
       }
     },
+    "repo-hooks": {
+      "inputs": {
+        "hk": "hk",
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1796332207,
+        "narHash": "sha256-58k5xG5Ne/DWUnRUoQMRyS+GjFGTNP1Kz7hoCPnbw/Y=",
+        "owner": "x-ryoppippi",
+        "repo": "repo-hooks.nix",
+        "rev": "cb0630afdf093c92cd0cc76a2f9259b648b7fe40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-ryoppippi",
+        "repo": "repo-hooks.nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
@@ -566,7 +616,6 @@
         "fish-na": "fish-na",
         "flake-parts": "flake-parts",
         "gh-nippou": "gh-nippou",
-        "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "nix-bun": "nix-bun",
@@ -578,6 +627,7 @@
         "nixpkgs-gifski": "nixpkgs-gifski",
         "nvimx": "nvimx",
         "omniwm": "omniwm",
+        "repo-hooks": "repo-hooks",
         "secure-enclave-key": "secure-enclave-key",
         "t3-limits": "t3-limits",
         "treefmt-nix": "treefmt-nix"
@@ -588,7 +638,7 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1795996522,

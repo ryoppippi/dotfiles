@@ -14,6 +14,21 @@
       oxfmt = lib.getExe pkgs.oxfmt;
       renovateConfigValidator = lib.getExe' pkgs.renovate "renovate-config-validator";
       treefmt = lib.getExe config.treefmt.build.wrapper;
+      # statix checks one path per run; checking only the staged files keeps
+      # existing findings elsewhere from blocking unrelated commits.
+      statixFiles = lib.getExe (
+        pkgs.writeShellApplication {
+          name = "statix-files";
+          runtimeInputs = [ pkgs.statix ];
+          text = ''
+            status=0
+            for file in "$@"; do
+              statix check --format errfmt "$file" || status=1
+            done
+            exit "$status"
+          '';
+        }
+      );
     in
     {
       treefmt = {
@@ -62,22 +77,30 @@
         };
       };
 
-      pre-commit = {
+      repo-hooks = {
         check.enable = false;
-        settings.hooks = {
-          gitleaks = {
-            enable = true;
-            entry = "${gitleaks} git --pre-commit --staged --redact=100 --verbose --no-color --no-banner";
-            language = "system";
-            pass_filenames = false;
-            always_run = true;
+        settings.hooks.pre-commit = {
+          fix = true;
+          stash = "git";
+          steps = {
+            treefmt = {
+              glob = "**/*";
+              check = "${treefmt} --fail-on-change --no-cache {{files}}";
+              fix = "${treefmt} {{files}}";
+            };
+            deadnix = {
+              glob = "**/*.nix";
+              check = "${lib.getExe pkgs.deadnix} --fail {{files}}";
+            };
+            statix = {
+              glob = "**/*.nix";
+              check = "${statixFiles} {{files}}";
+            };
+            gitleaks = {
+              depends = [ "treefmt" ];
+              check = "${gitleaks} git --pre-commit --staged --redact=100 --verbose --no-color --no-banner";
+            };
           };
-          treefmt = {
-            enable = true;
-            package = config.treefmt.build.wrapper;
-          };
-          deadnix.enable = true;
-          statix.enable = true;
         };
       };
 
@@ -113,9 +136,8 @@
           '';
 
       devShells.default = pkgs.mkShell {
-        shellHook = ''
-          ${config.pre-commit.installationScript}
-        '';
+        packages = [ config.repo-hooks.runner ];
+        inherit (config.repo-hooks) shellHook;
       };
     };
 }
