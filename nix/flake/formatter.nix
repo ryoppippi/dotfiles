@@ -35,8 +35,9 @@
             }
 
             # hk hands steps no deleted files, but dropping a spec file drops
-            # its plugin from the lock, so the staged paths are read here.
-            let specs = ^${git} diff --cached --name-only --diff-filter=ACMRD
+            # its plugin from the lock, so the staged paths are read here, with
+            # both sides of a rename.
+            let specs = ^${git} diff --cached --no-renames --name-only --diff-filter=ACMD
               | lines
               | where {|path| $path =~ $NVIM_SPEC_PATTERN }
             if ($specs | is-empty) {
