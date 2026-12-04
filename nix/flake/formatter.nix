@@ -14,6 +14,63 @@
       oxfmt = lib.getExe pkgs.oxfmt;
       renovateConfigValidator = lib.getExe' pkgs.renovate "renovate-config-validator";
       treefmt = lib.getExe config.treefmt.build.wrapper;
+      git = lib.getExe pkgs.git;
+      nvimLock = config.apps.nvim-lock.program;
+      # Re-locks the Neovim plugins when a staged change touches a plugin spec.
+      # The offline `--check` keeps the network-bound lock to the commits that
+      # really add, drop or re-pin a plugin; existing pins stay put. A failure
+      # only warns: a plugin missing from the lock is simply absent until the
+      # next run.
+      nvimRelock = toString (
+        writeNu "nvim-relock" ''
+          const NVIM_SPEC_PATTERN = '^nvim/lua/plugin/'
+          const NVIMX_LOCK_OUTPUTS = ['plugins.json', 'flake.nix', 'flake.lock']
+
+          def main [--check] {
+            # Without DOTFILES_DIR the app locks the main checkout, not this worktree.
+            $env.DOTFILES_DIR = ^${git} rev-parse --show-toplevel | str trim
+
+            if $check {
+              exec ${nvimLock} --check
+            }
+
+            # hk hands steps no deleted files, but dropping a spec file drops
+            # its plugin from the lock, so the staged paths are read here, with
+            # both sides of a rename.
+            let specs = ^${git} diff --cached --no-renames --name-only --diff-filter=ACMD
+              | lines
+              | where {|path| $path =~ $NVIM_SPEC_PATTERN }
+            if ($specs | is-empty) {
+              return
+            }
+
+            let result = do { ^${nvimLock} --check } | complete
+            if $result.exit_code == 0 {
+              return
+            }
+
+            # Exit 1 also covers extraction failures; only a stale lock ends with
+            # the refresh hint, and anything else would fail the real lock the same way.
+            if not ($result.stderr | str contains 'without --check to refresh') {
+              print --stderr $result.stderr
+              print --stderr "warning: nvimx-lock --check failed; see the output above"
+              return
+            }
+
+            print 'Neovim plugin lock is stale. Re-locking with nvimx...'
+            let lock = do { ^${nvimLock} } | complete
+            if $lock.exit_code != 0 {
+              print --stderr $lock.stderr
+              print --stderr "warning: nvimx-lock failed; run 'nix run .#nvim-lock' manually"
+              return
+            }
+
+            # hk stages nothing for a step that was given no files, as in a
+            # commit that only deletes a spec, so the lock is staged here.
+            ^${git} add ...($NVIMX_LOCK_OUTPUTS | each {|name| 'nvim/nvimx-lock' | path join $name })
+          }
+        ''
+      );
     in
     {
       treefmt = {
@@ -62,22 +119,43 @@
         };
       };
 
-      pre-commit = {
+      repo-hooks = {
         check.enable = false;
-        settings.hooks = {
-          gitleaks = {
-            enable = true;
-            entry = "${gitleaks} git --pre-commit --staged --redact=100 --verbose --no-color --no-banner";
-            language = "system";
-            pass_filenames = false;
-            always_run = true;
+        settings.hooks.pre-commit = {
+          fix = true;
+          stash = "git";
+          steps = {
+            treefmt = {
+              glob = "**/*";
+              check = "${treefmt} --fail-on-change --no-cache {{files}}";
+              fix = "${treefmt} {{files}}";
+            };
+            deadnix = {
+              glob = "**/*.nix";
+              check = "${lib.getExe pkgs.deadnix} --fail {{files}}";
+            };
+            statix = {
+              glob = "**/*.nix";
+              check = "${lib.getExe pkgs.statix} check --format errfmt";
+            };
+            nvim-lock = {
+              check = "${nvimRelock} --check";
+              fix = nvimRelock;
+              # Its own `git add` must not race hk staging other steps' fixes.
+              depends = [
+                "treefmt"
+                "deadnix"
+                "statix"
+              ];
+            };
+            gitleaks = {
+              depends = [
+                "treefmt"
+                "nvim-lock"
+              ];
+              check = "${gitleaks} git --pre-commit --staged --redact=100 --verbose --no-color --no-banner";
+            };
           };
-          treefmt = {
-            enable = true;
-            package = config.treefmt.build.wrapper;
-          };
-          deadnix.enable = true;
-          statix.enable = true;
         };
       };
 
@@ -113,9 +191,8 @@
           '';
 
       devShells.default = pkgs.mkShell {
-        shellHook = ''
-          ${config.pre-commit.installationScript}
-        '';
+        packages = [ config.repo-hooks.runner ];
+        inherit (config.repo-hooks) shellHook;
       };
     };
 }

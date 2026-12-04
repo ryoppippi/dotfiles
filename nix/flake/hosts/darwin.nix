@@ -1,4 +1,9 @@
-{ inputs, constants, ... }:
+{
+  inputs,
+  constants,
+  withSystem,
+  ...
+}:
 let
   inherit (inputs)
     nixpkgs
@@ -98,6 +103,7 @@ in
                   inherit local-skills agentSkillsLib skillRegistry;
                   homedir = darwinHomedir;
                   inherit system;
+                  repoHooksShellHook = withSystem system ({ config, ... }: config.repo-hooks.shellHook);
                 })
 
                 (import ../../modules/darwin {

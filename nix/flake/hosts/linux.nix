@@ -1,4 +1,9 @@
-{ inputs, constants, ... }:
+{
+  inputs,
+  constants,
+  withSystem,
+  ...
+}:
 let
   inherit (inputs)
     home-manager
@@ -51,6 +56,7 @@ let
                 inherit local-skills agentSkillsLib skillRegistry;
                 homedir = linuxHomedir;
                 inherit system;
+                repoHooksShellHook = withSystem system ({ config, ... }: config.repo-hooks.shellHook);
               })
 
               (import ../../modules/linux {

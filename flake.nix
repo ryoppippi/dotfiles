@@ -68,17 +68,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # nixpkgs is not followed, so hk comes from the ryoppippi.cachix.org build.
+    repo-hooks.url = "github:x-ryoppippi/repo-hooks.nix";
 
     gh-nippou = {
       url = "github:ryoppippi/gh-nippou";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
         treefmt-nix.follows = "treefmt-nix";
       };
     };
