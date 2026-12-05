@@ -7,6 +7,7 @@
       curl
       fish
       tmux
+      just
       # VCS
       git
       git-now

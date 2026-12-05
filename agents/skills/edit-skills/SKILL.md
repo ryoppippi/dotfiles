@@ -62,7 +62,7 @@ Background: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/be
   references to `create-pr` and `review-loop` by name.
 - A new `agents/shared/` fragment needs an `@` import in `agents/AGENTS.md` and
   an entry in `sharedFragments` in `nix/modules/home/programs/codex/default.nix`.
-- Deploy by staging the changed paths, then `nix run .#switch`.
+- Deploy by staging the changed paths, then `just switch`.
 
 ### External Skills
 
@@ -85,14 +85,14 @@ inputs.
    }
    ```
 2. Stage the new manifest by its exact path so Nix can see it, then resolve it
-   with `nix run .#skills-sources-lock`. A manifest without a
+   with `just skills-sources-lock`. A manifest without a
    regenerated lock fails evaluation, so always run the two together; updating
    pins is the same pair.
 3. Select the skill in `agent-skills.nix`: `skills.explicit.<id>` when it needs
    `packages` or a `transform`, otherwise its prefixed catalogue ID in
    `skills.enable`.
 4. Review and stage only the changed manifest, `registry/sources.lock.json`,
-   and `nix/modules/home/agent-skills.nix`, then run `nix run .#switch`.
+   and `nix/modules/home/agent-skills.nix`, then run `just switch`.
 
 ## Auditing the Collection
 

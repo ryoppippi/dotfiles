@@ -80,5 +80,5 @@ def main [] {
 
     $content | save --force $config_file
     print $"✓ Done! Updated ($update_count) plugin\(s\) in default.nix"
-    print "\nRun 'nix run .#switch' to apply changes."
+    print "\nRun 'just switch' to apply changes."
 }

@@ -31,7 +31,7 @@
               def main [] {
                 print "Updating flake.lock..."
                 ^nix flake update
-                print "Done! Run 'nix run .#switch' to apply changes."
+                print "Done! Run 'just switch' to apply changes."
               }
             ''
           );
@@ -44,7 +44,7 @@
               def main [] {
                 print "Updating AI tools inputs..."
                 ^nix flake update llm-agents
-                print "Done! Run 'nix run .#switch' to apply changes."
+                print "Done! Run 'just switch' to apply changes."
               }
             ''
           );

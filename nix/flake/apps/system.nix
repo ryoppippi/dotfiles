@@ -81,7 +81,7 @@
                 } else {
                   ^${nom} build .#${buildTarget}${nixBuildFlags} ...$args
                 }
-                print "Build successful! Run 'nix run .#switch' to apply."
+                print "Build successful! Run 'just switch' to apply."
               }
             ''
           );
@@ -100,14 +100,14 @@
                 if (is-ai-agent) {
                   ${
                     if isDarwin then
-                      "^sudo ${darwinRebuild} switch --flake .#${hostname}${darwinBuildFlags} ...$args"
+                      "^sudo --preserve-env=NIX_CONFIG ${darwinRebuild} switch --flake .#${hostname}${darwinBuildFlags} ...$args"
                     else
                       "^nix run nixpkgs#home-manager -- switch --flake .#${homeConfigName} ...$args"
                   }
                 } else {
                   ${
                     if isDarwin then
-                      "^sudo ${darwinRebuild} switch --flake .#${hostname}${darwinBuildFlags} ...$args o+e>| ^${nom}"
+                      "^sudo --preserve-env=NIX_CONFIG ${darwinRebuild} switch --flake .#${hostname}${darwinBuildFlags} ...$args o+e>| ^${nom}"
                     else
                       "^nix run nixpkgs#home-manager -- switch --flake .#${homeConfigName} ...$args o+e>| ^${nom}"
                   }

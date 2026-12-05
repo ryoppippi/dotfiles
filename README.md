@@ -53,7 +53,7 @@ Afterwards, `exec fish` picks up the new shell.
 From inside the checkout:
 
 ```sh
-git add <changed paths> && nix run .#switch
+git add <changed paths> && just switch
 ```
 
 Nix flakes only see tracked, staged files, so stage what changed before
@@ -61,9 +61,11 @@ switching.
 
 ### GitHub API rate limit
 
-If Nix hits the GitHub API rate limit, load a token into `GITHUB_TOKEN` from a
-credential helper or password manager, then retry. Never paste the token into
-the command line or commit it.
+The `just` recipes pass the token from `gh auth token` to Nix, so they avoid
+the GitHub API rate limit as long as `gh` is signed in. Without `just` (before
+the first switch), load a token into `GITHUB_TOKEN` from a credential helper or
+password manager, then retry. Never paste the token into the command line or
+commit it.
 
 ```sh
 NIX_CONFIG="access-tokens = github.com=$GITHUB_TOKEN" \
@@ -73,16 +75,18 @@ NIX_CONFIG="access-tokens = github.com=$GITHUB_TOKEN" \
 ## Daily Usage
 
 Flakes only see tracked, staged files, so `git add` changed paths before switching.
+Each recipe runs the flake app of the same name (`nix run .#<name>`), which still
+works on its own.
 
-| Command                         | What it does                                                      |
-| ------------------------------- | ----------------------------------------------------------------- |
-| `nix run .#switch`              | Build and apply the darwin (macOS) or Home Manager (Linux) config |
-| `nix run .#build`               | Build without applying                                            |
-| `nix run .#fmt`                 | Run treefmt (`-- --fail-on-change` is what CI runs)               |
-| `nix run .#update`              | Update every flake input                                          |
-| `nix run .#update-ai-tools`     | Update only the `llm-agents` input                                |
-| `nix run .#skills-sources-lock` | Re-resolve the external skill pins in `registry/sources/`         |
-| `nix run .#nvim-lock`           | Pin new Neovim plugins with nvimx (`-- --update` moves them all)  |
+| Command                    | What it does                                                      |
+| -------------------------- | ----------------------------------------------------------------- |
+| `just switch`              | Build and apply the darwin (macOS) or Home Manager (Linux) config |
+| `just build`               | Build without applying                                            |
+| `just fmt`                 | Run treefmt (`--fail-on-change` is what CI runs)                  |
+| `just update`              | Update every flake input                                          |
+| `just update-ai-tools`     | Update only the `llm-agents` input                                |
+| `just skills-sources-lock` | Re-resolve the external skill pins in `registry/sources/`         |
+| `just nvim-lock`           | Pin new Neovim plugins with nvimx (`--update` moves them all)     |
 
 Scheduled GitHub Actions open PRs for flake inputs, overlays, and skill pins.
 
