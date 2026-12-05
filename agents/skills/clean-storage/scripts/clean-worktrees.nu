@@ -267,10 +267,10 @@ def process-repo [repo: string, dry_run: bool, keep_paths: list<string>]: nothin
     let wts = worktrees $repo
     let branches = $wts | where {|wt| not $wt.locked and ($wt.branch | is-not-empty) and not (current-worktree $wt.path) and not (path-protected $wt.path $keep_paths) } | get branch | uniq
     if ($branches | is-empty) {
-        return $wts | each {|wt|
+        return ($wts | each {|wt|
             let state = if $wt.locked { 'kept: locked' } else if ($wt.branch | is-empty) { 'kept: detached HEAD' } else { 'kept: no eligible branches' }
             {path: $wt.path, state: $state}
-        }
+        })
     }
     let prs = pull-requests $repo $branches
     let plans = classify $repo $wts $prs $keep_paths
