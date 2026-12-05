@@ -126,6 +126,7 @@ let
           };
           grok = {
             displayName = "Grok";
+            usageAccess = "allowed";
             config.binaryPath = lib.getExe pkgs.llm-agents.grok;
           };
           opencode = {
