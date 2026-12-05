@@ -52,6 +52,8 @@ in
         homedir = darwinHomedir;
       })
 
+      ../../modules/darwin/nh-clean.nix
+
       ../../modules/darwin/ac-awake.nix
 
       ../../modules/darwin/high-power-mode.nix
