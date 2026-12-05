@@ -18,18 +18,13 @@ let
   codex = pkgs.llm-agents.codex;
   codexSignedDir = "${config.xdg.dataHome}/codex-signed";
   codexSigningIdentity = "Apple Development: Ryotaro Kimura (24NNYUUHGN)";
-  codexBinaries = [
-    "codex"
-    "codex-code-mode-host"
-    "logs_client"
-  ];
   # Points at the signed copy. Linking `share` keeps the shell completions and
   # roots the original package, whose ripgrep and libraries the copy still uses.
   codexSigned = pkgs.runCommand "codex-signed-${codex.version}" { meta.mainProgram = "codex"; } ''
     mkdir -p $out/bin
-    ${lib.concatMapStrings (bin: ''
-      ln -s ${lib.escapeShellArg "${codexSignedDir}/bin/${bin}"} $out/bin/${bin}
-    '') codexBinaries}
+    for bin in ${codex}/libexec/codex/bin/*; do
+      ln -s ${lib.escapeShellArg codexSignedDir}/bin/"$(basename "$bin")" $out/bin/
+    done
     ln -s ${codex}/share $out/share
   '';
 
@@ -167,8 +162,8 @@ in
         cp -R "$src/." "$tmp/"
         chmod -R u+w "$tmp"
         if /usr/bin/security find-identity -v -p codesigning | grep -qF "\"$identity\""; then
-          for bin in ${lib.escapeShellArgs codexBinaries}; do
-            /usr/bin/codesign --force --sign "$identity" "$tmp/bin/$bin"
+          for bin in "$tmp"/bin/*; do
+            /usr/bin/codesign --force --sign "$identity" "$bin"
           done
         else
           echo "signCodex: signing identity '$identity' not found; keeping the ad-hoc signature" >&2
