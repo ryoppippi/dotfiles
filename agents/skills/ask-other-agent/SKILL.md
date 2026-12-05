@@ -1,6 +1,6 @@
 ---
 name: ask-other-agent
-description: Gets an opinion from, or hands a task to, Codex, Claude Code, Grok, or Cursor. Use when the user asks to ask one of them.
+description: Gets an opinion from, or hands a task to, Codex, Claude Code, or Grok. Use when the user asks to ask one of them.
 ---
 
 <!--
@@ -28,7 +28,6 @@ Never pin a version; each choice below resolves to the newest.
   newest slug of a family from Codex's live catalogue.
 - Claude Code: the `fable` alias.
 - Grok: its default.
-- Cursor: `auto`, its default.
 
 ## Briefing and using the answer
 

@@ -41,9 +41,3 @@ grok -p "<question>"
 ```
 
 For searching X, use the `web-fetch` skill instead.
-
-## Cursor
-
-```sh
-cursor-agent -p --mode plan "<question>"
-```

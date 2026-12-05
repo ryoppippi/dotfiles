@@ -86,9 +86,6 @@
         ;
     })
 
-    # Cursor CLI configuration
-    ./cursor.nix
-
     # Ghostty terminal configuration
     (import ./ghostty.nix {
       inherit
