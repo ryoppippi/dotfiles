@@ -28,7 +28,7 @@ T3 Code's storage cleanup owns `~/.t3/worktrees`; its policy is `storageCleanup`
 
 ## Nix
 
-Garbage collection needs root, so leave it to the `nh-clean` launch daemon. If `/var/db/nh-clean.stamp` is missing or older than two days, report the last error in `/var/log/nh-clean.log` and suggest `! sudo nh clean all --keep-since 7d --keep 3 --optimise`, unless `pgrep -f 'nh clean'` shows one already running.
+Garbage collection needs root, and only a terminal session can run it. Suggest `! sudo nh clean all --keep-since 7d --keep 3 --optimise` unless `pgrep -f 'nh clean'` shows one already running.
 
 ## Boundaries
 
