@@ -4,7 +4,10 @@ fpath=(~/.zsh/completion $fpath)
 autoload -Uz compinit && compinit -i
 
 # tirith: pre-execution command security hooks
-if (( $+commands[tirith] )); then
+# T3 Code types its project scripts into an interactive zsh wrapped in
+# `( ... eval ... )`, which tirith 0.5.0 blocks as analysis_incomplete and
+# leaves the script hanging (2026-12-06).
+if (( $+commands[tirith] )) && [[ -z ${T3CODE_THREAD_ID-} ]]; then
     eval "$(tirith init --shell zsh)"
 fi
 
