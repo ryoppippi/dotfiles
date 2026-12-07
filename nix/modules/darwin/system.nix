@@ -318,6 +318,7 @@ in
       "ardia-browser/tap"
       "arto-app/tap"
       "dupinapp/tap"
+      "x-ryoppippi/tap"
     ];
 
     brews = [
@@ -348,6 +349,7 @@ in
       "ollama-app"
       "openvpn-connect"
       "orbstack"
+      "x-ryoppippi/tap/patchbay@nightly"
       "raycast"
       "steam"
       "t3-code@nightly"
