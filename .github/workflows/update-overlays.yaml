@@ -8,8 +8,6 @@ on:
 
 jobs:
   update:
-    # macOS, because audio-priority-bar only exists for darwin and nix-update
-    # has to build its source on the package's own platform.
     runs-on: macos-26
     permissions:
       actions: read
@@ -44,7 +42,7 @@ jobs:
         run: |
           const OVERLAY_DIR = 'nix/overlays'
           # Packages that follow the latest GitHub release tag.
-          const TAGGED_PACKAGES = [git-now roots gh-triage audio-priority-bar]
+          const TAGGED_PACKAGES = [git-now roots gh-triage]
           # Packages that follow their default branch HEAD instead of a release.
           const BRANCH_PACKAGES = [gh-user-stars]
 

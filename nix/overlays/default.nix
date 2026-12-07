@@ -10,7 +10,6 @@ let
     ./git-now.nix
     ./git-wtpr.nix
     ./roots.nix
-    ./audio-priority-bar.nix
   ];
 
   # Apply each overlay and merge results

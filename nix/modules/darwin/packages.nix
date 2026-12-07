@@ -20,7 +20,6 @@ in
     [
       # CLI tools
       blueutil
-      audio-priority-bar
       xcodes
 
       # GUI applications (available in nixpkgs)
@@ -32,7 +31,6 @@ in
     ++ (with pkgs.brewCasks; [
       appcleaner
       beekeeper-studio
-      betterdisplay
       dockdoor
       figma
       istherenet
