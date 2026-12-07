@@ -124,6 +124,10 @@ let
               homePath = sessionVariables.CODEX_HOME;
             };
           };
+          antigravity = {
+            displayName = "Antigravity";
+            config.binaryPath = lib.getExe pkgs.llm-agents.antigravity-cli;
+          };
           opencode = {
             displayName = "OpenCode";
             config.binaryPath = lib.getExe pkgs.llm-agents.opencode2;
