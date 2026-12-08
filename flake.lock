@@ -654,11 +654,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795996522,
-        "narHash": "sha256-7Hop7aJE81+qRNHY+fWw/soUTI8idQAnGUiz203Lk3Y=",
+        "lastModified": 1796403306,
+        "narHash": "sha256-IjwJXcPLFLa5Y/MdK7m0rEOuzFJP+eDL7f5/qzPWG/U=",
         "owner": "x-ryoppippi",
         "repo": "secure-enclave-key",
-        "rev": "0532b6d9631b79c30c948c66cf2ecb58909d3ccd",
+        "rev": "ceaa9d362c57a15a021e5a71eee2cd282bab34f6",
         "type": "github"
       },
       "original": {
