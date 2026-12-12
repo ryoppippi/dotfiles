@@ -8,6 +8,7 @@
 
 ## How to Work
 
+- Measure completion against my request. Report progress at milestones you set yourself and keep working without asking me to reconfirm authorised work. If the request is incomplete, end your turn only when no further work can proceed and you either need my input or have arranged to resume automatically after an external wait.
 - Fix root causes. Understand why a problem happens before changing code, check whether the same class of problem exists elsewhere, and fix the shared mechanism once instead of each symptom.
 - Nearby code is not a template. If it carries a band-aid, don't copy it; propose the design fix.
 - An urge to add a retry, special-case an error, loosen a type or test, or patch one call site is a signal that a symptom may be hiding a cause. Find the cause first; if a workaround is still right, say why.
