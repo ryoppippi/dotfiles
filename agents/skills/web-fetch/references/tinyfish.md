@@ -3,9 +3,8 @@
 [TinyFish](https://docs.tinyfish.ai/) runs Fetch and Search on its own crawler,
 free on a personal account (Fetch 150 URLs/min and 1,000/day, Search 30/min).
 
-- **Fetch** is the fallback for a page `ax` cannot read because the site blocks
-  plain clients: a 401 or 403, or a bot challenge instead of content (Reuters,
-  npm). It does not render client-side lists; those still need a browser.
+- **Fetch** is for blocked sites when Ardia is unavailable. It cannot render
+  client-side lists.
 - **Search** returns live, SERP-like results that lean towards forums and social
   posts (Reddit, X, YouTube). Use it alongside `exa` for opinions or very recent
   coverage; `exa` ranks official docs higher and stays the default.

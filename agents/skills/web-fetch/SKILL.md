@@ -35,13 +35,14 @@ Searching, in this order:
 Inside T3 Code, run grok and codex, and get the exa and TinyFish keys, as
 [references/inside-t3.md](references/inside-t3.md) describes.
 
-If the site blocks `ax` (a 401, a 403, or a bot challenge), fetch it through
-TinyFish: [references/tinyfish.md](references/tinyfish.md). For forum and social
-opinion or very recent coverage, add its Search alongside `exa`.
+For JavaScript, login or a blocked `ax` request (401, 403 or bot challenge),
+use `ardia browse read <url...>` in the user's running Ardia session.
+Use `ardia browse here --read` for the tab the user is viewing.
 
-If `ax` or `tgrab` fails otherwise, fall back to the host's web fetch/search tools or `curl`. A
-browser is the last resort, for pages that need JavaScript, a login, or
-interaction: [references/browser.md](references/browser.md).
+Without Ardia, use [TinyFish Fetch](references/tinyfish.md) for blocked sites.
+Add TinyFish Search alongside `exa` for forum posts, opinions or recent coverage.
+For other `ax` or `tgrab` failures, use the host's web tools or `curl`.
+Use [browser automation](references/browser.md) only for interaction.
 
 Delegate the reading, not only the fetching: give the whole task to your own
 subagent and ask for a digest, so whole pages never enter this context. Two
