@@ -22,8 +22,9 @@ Run bundled commands from this skill's directory. Send only public URLs to
 external readers.
 
 - Prefer the publisher's Markdown (`.md` or `Accept: text/markdown`).
-  For HTML use `./ax <url> --md`. If content or code formatting is missing,
-  try [Firecrawl Scrape](https://docs.firecrawl.dev/introduction) for Markdown.
+  For public HTML use keyless [Firecrawl Scrape](https://docs.firecrawl.dev/api-reference/endpoint/scrape).
+  Set `onlyMainContent: false` if tables or sections are missing.
+  Use `./ax` for local extraction, CSS selectors or rate limits.
 - For JavaScript, login or blocked pages, use `ardia browse read <url...>`
   in the user's running Ardia session. Use `ardia browse here --read` for
   their current tab. Without Ardia, try [TinyFish Fetch](references/tinyfish.md)

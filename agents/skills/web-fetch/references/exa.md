@@ -1,10 +1,10 @@
 # Exa
 
-Use Bun and the `exa-js` TypeScript SDK. Check exact option names in the
-[SDK specification](https://exa.ai/docs/sdks/typescript-sdk-specification.md).
-On `search`, nest `text`, `highlights` and `summary` under `contents`.
-On `getContents`, pass them at the top level.
+Prefer [Exa MCP](https://exa.ai/mcp) for public queries. `web_search_exa`
+and `web_fetch_exa` work without a key. Follow the returned offset for
+truncated pages.
 
-Use `op://keys/EXA_API_KEY/credential`. Follow [T3 key handling](inside-t3.md#exa-and-tinyfish-keys)
-inside T3 Code. Elsewhere batch all searches into one script with a single
-`op read` at runtime.
+For [`exa-js`](https://exa.ai/docs/sdks/typescript-sdk-specification.md)
+use Bun and `op://keys/EXA_API_KEY/credential`. Follow
+[T3 key handling](inside-t3.md#exa-and-tinyfish-keys) inside T3 Code.
+Elsewhere batch searches with one `op read` at runtime.
