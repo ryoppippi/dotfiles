@@ -1,43 +1,21 @@
-# Ask another agent outside T3 Code
+# Outside T3 Code
 
-Each CLI's `--help` carries the flags. Plan or read-only modes below keep an
-opinion read-only; drop them only when the user hands the agent a task.
+Keep opinions read-only. Allow edits only for an explicit edit task.
 
 ## Codex
 
-```sh
-codex exec --skip-git-repo-check --ephemeral --sandbox read-only \
-  -m "$("<skill-dir>/scripts/codex-model.nu")" -c service_tier=fast "<task>"
-```
+Use `codex exec --skip-git-repo-check --ephemeral --sandbox read-only`
+with `-c service_tier=fast`. Resolve `-m` with `scripts/codex-model.nu [family]`.
+Use `--sandbox workspace-write` for authorised edits.
 
-For an explicitly requested edit task, use `--sandbox workspace-write`.
+- Keep `model_reasoning_effort` at least `medium` and `multi_agent` enabled.
+- Native search works read-only. Shell network access requires workspace
+  write access and `-c sandbox_workspace_write.network_access=true`.
+- Run Exa in the parent. For `ax` and `tgrab`, add
+  `~/.agents/skills/web-fetch/` to `PATH`.
 
-Measured, and not visible in the help output:
+## Claude Code and Grok
 
-- Keep `model_reasoning_effort` at `medium` or above; at `low` it answered a
-  "latest release" search from stale knowledge.
-- Never `--disable multi_agent`: native web search runs through it, and a search
-  task hangs without it.
-- Shell commands reach the network only under `--sandbox workspace-write` with
-  `-c sandbox_workspace_write.network_access=true`; native web search needs
-  neither.
-- `exa` cannot run there (no sandbox reaches its 1Password key), so run it in
-  this session. `ax` and `tgrab` live in `~/.agents/skills/web-fetch/`; prepend
-  that to PATH when needed.
-
-## Claude Code
-
-```sh
-claude -p --model fable --permission-mode plan "<question>"
-```
-
-`claude -p` is billed per use; keep it for decisions worth a second opinion.
-`--output-format json` shows the resolved model under `modelUsage`.
-
-## Grok
-
-```sh
-grok -p "<question>"
-```
-
-For searching X, use the `web-fetch` skill instead.
+Use `claude -p --model <alias> --permission-mode plan` for opinions. Reserve
+paid calls for decisions worth a second opinion. Use `grok -p` for Grok
+and `web-fetch` for X searches.

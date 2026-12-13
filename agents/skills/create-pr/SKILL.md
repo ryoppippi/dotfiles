@@ -1,42 +1,24 @@
 ---
 name: create-pr
-description: Branches, commits, pushes, and opens a pull request or a stack of PRs. Use before opening any PR, whether the user asks for one or the task calls for it.
+description: Opens single or stacked pull requests. Use before creating any PR.
 ---
 
-# Create PR
+Keep one responsibility per PR. Split independent work and stack only
+dependent changes.
 
-A PR is one reviewable responsibility and may hold several commits. Split
-independent work into separate PRs; stack only work that depends on another PR.
-
-## Workflow
-
-1. Read `git status --short`, `git branch --show-current`, and `git diff --stat`,
-   and check whether a PR for this branch already exists (`gh pr view`).
-   Work on the user’s named branch, creating or switching to it as needed.
-   Otherwise create a `feature/`, `fix/`, or `chore/` branch when on `main`.
-2. Leave out unrelated changes, temporary files, secrets, and debug edits, then
-   commit with the `commit` skill.
-3. Title: follow the repository's convention (check recent merged PRs; default
-   to a Conventional Commit type). State why the change matters, not the
-   mechanism:
-   - ❌ `perf(server): negotiate permessage-deflate on the websocket`
-   - ✅ `perf(server): cut websocket frame size by 70%+ with gzipping`
-4. Start the body with the attribution note from the `leaving-pr-comments`
-   skill, worded `🤖 **<model> opened this on behalf of <user>**`; its
-   exclusion of PR descriptions does not apply here. Omit it only when the
-   user supplies the body verbatim.
-   Then, in proportion to the change: open with the problem as the user saw it,
-   then the root cause and why this fix; never lead with an inventory of edits. Add a Testing section only for tests actually run. Pass multi-line
-   bodies with `--body-file -`.
-5. For a visible change, attach real screenshots or short videos with
-   `gh pr create --attach` (see `gh pr create --help`); never invent media.
-6. Publish:
-   - Ordinary PR: `git push -u origin <branch>` and `gh pr create --base <target-branch>`
-     using the requested target, or the repository default when unspecified.
-     Open it ready for review, not as a draft, so review bots run. If GraphQL is
-     rate limited, use `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
-   - Stacked PRs (when asked, or the branch is already stacked): use the
-     `gh-stack` skill, verifying parent-child ancestry, and report every PR URL
-     from bottom to top.
-7. Report the PR URL. Don't call it ready until checks and review feedback have
-   been looked at; to watch them, use the `babysit-pr` skill.
+1. Check the branch, working tree and existing PR. Use the requested branch.
+   Otherwise, if on `main`, create a `feature/`, `fix/` or `chore/` branch.
+   Use `commit` for the intended changes.
+2. Follow recent merged titles, defaulting to Conventional Commits. Lead with
+   the impact. Open the body with `🤖 **<model> opened this on behalf of <user>**`
+   unless the user supplied it verbatim. This overrides the PR description
+   exception in `leaving-pr-comments`.
+3. Describe the user's problem, its cause and why the fix works. Include only
+   tests actually run under Testing. Attach real screenshots or short videos
+   for visible changes with `--attach`.
+4. Push and open ready for review against the requested or default base.
+   Use `--body-file <path>` or an inline heredoc with `--body-file -` for
+   multiline bodies. Fall back to REST if GraphQL is rate limited.
+   For requested or existing stacks, use `gh-stack` and verify parentage.
+5. Report all PR URLs from bottom to top. Check CI and review feedback before
+   calling the change ready. Use `babysit-pr` for monitoring.

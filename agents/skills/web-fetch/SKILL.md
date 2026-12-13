@@ -1,50 +1,36 @@
 ---
 name: web-fetch
-description: Reads URLs and searches the web, X, Bluesky, and YouTube. Use when the user gives a URL or asks to search the web or look something up.
+description: Searches the web and reads URLs, X/Twitter, Bluesky and YouTube.
 ---
 
-# Web Fetch
+## Search
 
-With a URL in hand:
+Prefer Codex Web Search when available. Delegate bulky reading to a native
+subagent without a browser. Keep verbatim material in the parent.
 
-- Static page text: `./ax <url>`; `./ax agent-context` has its full guide.
-- X/Twitter and Bluesky posts: `./tgrab <url>`; see `./tgrab --help`.
-- YouTube transcripts: run `./youtube-transcribe <url> [language]` from this
-  skill directory. It transcribes the audio locally with Whisper large-v3
-  Q5_0 and prints timestamped subtitles. Pass the spoken language if known.
-  The first run caches the model (~1.1 GB) under
-  `${XDG_CACHE_HOME:-~/.cache}/web-fetch`.
-  - For a quick skim or if audio extraction fails, use `./tgrab <url>` for
-    YouTube's available captions.
-  - For cloud transcription or speaker labels, use the extracted audio with
-    [ElevenLabs Scribe](https://elevenlabs.io/docs/api-reference/speech-to-text/convert)
-    or [Grok Voice Transcribe](https://docs.x.ai/developers/model-capabilities/audio/speech-to-text)
-    when the user requests cloud processing.
-  - Check names and quotations against the source.
+- Use [Exa](references/exa.md) for semantic search with extracts or when
+  Codex search is unavailable. Add [TinyFish](references/tinyfish.md) for
+  discussions or recent coverage. Keep API keys in the parent.
+- For X search, use Grok and read the resulting URLs with `./tgrab`.
+- In T3 Code, follow [provider and key handling](references/inside-t3.md).
+  Elsewhere use `grok -p` for Grok or `ask-other-agent` to reach Codex
+  from another harness.
 
-Searching, in this order:
+## Known URL
 
-1. `exa` — semantic search plus extraction in one call; it returns sources to
-   judge rather than a conclusion to trust. [references/exa.md](references/exa.md)
-2. `grok -p "<prompt>"` — tweet search through its native X index; feed the URLs
-   to `./tgrab` for full content.
-3. `codex` — escalation for multi-step digging or synthesis, when exa's results
-   are ambiguous, or when exa's 1Password key is unavailable.
-   [references/codex.md](references/codex.md)
+Run bundled commands from this skill's directory. Send only public URLs to
+external readers.
 
-Inside T3 Code, run grok and codex, and get the exa and TinyFish keys, as
-[references/inside-t3.md](references/inside-t3.md) describes.
-
-For JavaScript, login or a blocked `ax` request (401, 403 or bot challenge),
-use `ardia browse read <url...>` in the user's running Ardia session.
-Use `ardia browse here --read` for the tab the user is viewing.
-
-Without Ardia, use [TinyFish Fetch](references/tinyfish.md) for blocked sites.
-Add TinyFish Search alongside `exa` for forum posts, opinions or recent coverage.
-For other `ax` or `tgrab` failures, use the host's web tools or `curl`.
-Use [browser automation](references/browser.md) only for interaction.
-
-Delegate the reading, not only the fetching: give the whole task to your own
-subagent and ask for a digest, so whole pages never enter this context. Two
-things stay here: `exa` and TinyFish, whose 1Password keys no Codex sandbox reaches, and anything needed
-verbatim, such as API docs, where a digest rewrites the exact names you came for.
+- Prefer the publisher's Markdown (`.md` or `Accept: text/markdown`).
+  For HTML use `./ax <url> --md`. If content or code formatting is missing,
+  try [Firecrawl Scrape](https://docs.firecrawl.dev/introduction) for Markdown.
+- For JavaScript, login or blocked pages, use `ardia browse read <url...>`
+  in the user's running Ardia session. Use `ardia browse here --read` for
+  their current tab. Without Ardia, try [TinyFish Fetch](references/tinyfish.md)
+  for blocked public pages. Reserve [browser automation](references/browser.md)
+  for interaction.
+- Use `./tgrab <url>` for X and Bluesky posts. For YouTube, transcribe locally
+  with `./youtube-transcribe <url> [language]`. Use `./tgrab` for a skim or
+  failed audio extraction. Verify names and quotes. Use ElevenLabs Scribe or
+  Grok Voice for transcription or speaker labels only on explicit cloud requests.
+- For other failures, use the host's web tools or `curl`.

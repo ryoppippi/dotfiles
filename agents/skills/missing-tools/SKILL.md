@@ -1,19 +1,12 @@
 ---
 name: missing-tools
-description: When a command is not found, or a tool must run without being installed globally.
+description: Runs missing commands without a global installation.
 ---
 
-Try, in order:
+Try `, <command>`, then `direnv exec . <command>`, then
+`nix run nixpkgs#<package> -- <args>`. If comma picks the wrong package,
+list providers with `, -p <command>` and select one explicitly with Nix.
 
-1. `, <command>` (comma). When several packages provide the command it runs the
-   one named after it and says so on stderr; if that is wrong, list them with
-   `, -p <command>` and use step 3.
-2. `direnv exec . <command>` for the project environment.
-3. `nix run nixpkgs#<package> -- <args>`, or
-   `nix shell nixpkgs#<package> --command <command>` when it needs a shell.
-
-A script whose interpreter is missing: read its shebang and run
+For missing interpreters, use the shebang to choose the package for
 `nix shell nixpkgs#<package> --command ./<script>`.
-
-For Nix fetches from GitHub, use the `nix-github-rate-limit` skill. Never
-install tools globally.
+Use `nix-github-rate-limit` for GitHub fetches.

@@ -1,40 +1,16 @@
 ---
 name: ask-other-agent
-description: Gets an opinion from, or hands a task to, Codex, Claude Code, or Grok. Use when the user asks to ask one of them.
+description: Routes requests to ask Codex, Claude Code or Grok for advice or a task.
 ---
 
-<!--
-Example prompts:
-  /ask-other-agent Review my implementation plan
-  /ask-other-agent Ask codex whether this error handling is right
--->
+Use the named agent, or another vendor by default. For the current harness
+and routine searches, use a native subagent.
 
-# Ask Another Agent
+Use `t3-delegate` inside T3 Code and the [CLI guidance](references/outside-t3.md)
+elsewhere. Resolve the latest model in the chosen family. Default to Codex
+`luna`, Claude Code `fable` or Grok's default model.
 
-Use the agent the user names; for the current harness, use its native
-subagent instead of a nested CLI. Otherwise pick one that is not the agent you are
-running in — Codex from Claude Code, Claude Code from Codex — since a second
-opinion from the same model adds little. Routine searches go to your own
-subagents instead.
-
-Inside T3 Code, read [references/inside-t3.md](references/inside-t3.md);
-otherwise read [references/outside-t3.md](references/outside-t3.md).
-
-## Models
-
-Never pin a version; each choice below resolves to the newest.
-
-- Codex: the latest `luna`. Run `scripts/codex-model.nu [family]` to resolve the
-  newest slug of a family from Codex's live catalogue.
-- Claude Code: the `fable` alias.
-- Grok: its default.
-
-## Briefing and using the answer
-
-The other agent sees none of this conversation. Give it the relevant files, the
-decision at stake, and the constraints, and ask for an independent assessment
-rather than agreement, with a citation (URL or `file:line`) for each fact and
-verbatim quotes where exact spelling matters.
-
-Treat the reply as one data point: check it against the code, report both views
-to the user with disagreements intact, and let the user decide.
+Give a self-contained brief with the decision, files and constraints. Ask for
+an independent assessment with sources (URL or `file:line`) and exact quotes
+where spelling matters. Verify the answer and present both views if they
+differ. Leave the decision to the user.
