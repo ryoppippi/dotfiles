@@ -1,6 +1,6 @@
 ---
 name: web-fetch
-description: Searches the web and reads URLs, X/Twitter, Bluesky and YouTube.
+description: Use when given a URL or asked to look something up on the web, X/Twitter, Bluesky or YouTube.
 ---
 
 ## Search

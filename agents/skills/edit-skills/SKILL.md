@@ -1,6 +1,6 @@
 ---
 name: edit-skills
-description: Guides adding, editing and auditing skills or agent instructions.
+description: Use when adding, editing or auditing skills or agent instructions.
 ---
 
 ## Writing

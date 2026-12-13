@@ -1,6 +1,6 @@
 ---
 name: merge-main
-description: Merges main into the current branch on a merge or sync request.
+description: Use when asked to merge main into the current branch or sync with main.
 ---
 
 - Branch — !`git branch --show-current`

@@ -1,6 +1,6 @@
 ---
 name: missing-tools
-description: Runs missing commands without a global installation.
+description: Use when a command is missing or must run without a global install.
 ---
 
 Try `, <command>`, then `direnv exec . <command>`, then

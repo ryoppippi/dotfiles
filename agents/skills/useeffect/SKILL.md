@@ -1,6 +1,6 @@
 ---
 name: useeffect
-description: Checks for unnecessary useEffect calls when writing or reviewing React code.
+description: Use when writing or reviewing React code with useEffect to spot redundant effects.
 ---
 
 `scope` defaults to current changes. Apply fixes by default. With `fix=false`,

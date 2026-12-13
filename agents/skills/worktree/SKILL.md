@@ -1,6 +1,6 @@
 ---
 name: worktree
-description: Manages Git worktrees with git-wt, including switching and PR checkouts.
+description: Use when creating, switching or deleting Git worktrees or checking out a PR.
 ---
 
 Stay in a linked worktree unless asked for another. Create one from the main

@@ -1,6 +1,6 @@
 ---
 name: nix-github-rate-limit
-description: Handles GitHub fetches and rate limits for Nix and comma.
+description: Use when Nix or comma fetches from GitHub or hits a GitHub rate limit.
 ---
 
 Prefix Nix and comma commands with `gh-nix`. If unavailable, set the

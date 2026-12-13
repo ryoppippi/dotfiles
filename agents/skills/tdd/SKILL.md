@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Applies TDD when asked for a failing test or regression test.
+description: Use when asked for TDD, a failing test or a regression test.
 ---
 
 Test observable behaviour through the public interface, using project terms

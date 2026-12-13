@@ -1,6 +1,6 @@
 ---
 name: ask-other-agent
-description: Routes requests to ask Codex, Claude Code or Grok for advice or a task.
+description: Use when asked to consult or delegate to Codex, Claude Code or Grok.
 ---
 
 Use the named agent, or another vendor by default. For the current harness

@@ -1,6 +1,6 @@
 ---
 name: react-server-components
-description: Checks React boundaries when writing or reviewing RSC or 'use client' code.
+description: Use when writing or reviewing React Server Components (RSC) or 'use client' boundaries.
 ---
 
 `scope` defaults to current changes. Apply fixes by default. With `fix=false`,

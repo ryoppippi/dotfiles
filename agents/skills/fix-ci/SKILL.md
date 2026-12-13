@@ -1,6 +1,6 @@
 ---
 name: fix-ci
-description: Fixes failing GitHub Actions on request or when CI fails on the current PR.
+description: Use when asked to fix CI or when GitHub Actions fails on a PR in progress.
 ---
 
 ```

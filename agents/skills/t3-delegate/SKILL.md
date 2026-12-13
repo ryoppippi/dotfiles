@@ -1,6 +1,6 @@
 ---
 name: t3-delegate
-description: Delegates to another provider or model inside T3 Code without a nested CLI.
+description: Use in T3 Code when asked to delegate or when a task needs another provider or model.
 ---
 
 Use `orchestrator_capabilities` and `t3-limits` to choose from the live

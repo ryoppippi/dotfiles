@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: Checks type assertions when writing or reviewing TypeScript.
+description: Use when writing or reviewing TypeScript to check assertions and 'satisfies'.
 ---
 
 - Use `satisfies` for literals, mocks, config, fixtures and expected rows.

@@ -1,6 +1,6 @@
 ---
 name: address-pr-review
-description: Fetches and addresses PR review comments on request.
+description: Use when asked to address or fix review comments on the current PR.
 ---
 
 ```

@@ -1,6 +1,6 @@
 ---
 name: japanese-summary
-description: Summarises the session. Trigger this if the user says 'in japanese' or '日本語で'.
+description: Use for 'in japanese' or '日本語で' to summarise the session in Japanese.
 ---
 
 Write concise Japanese bullets about facts and outcomes. Use these headings

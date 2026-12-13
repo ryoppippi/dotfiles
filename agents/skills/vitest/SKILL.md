@@ -1,6 +1,6 @@
 ---
 name: vitest
-description: Guides writing, fixing and reviewing Vitest tests.
+description: Use when writing, fixing or reviewing Vitest tests.
 ---
 
 Use `tdd` to decide which behaviours need tests. Run the repository's Vitest

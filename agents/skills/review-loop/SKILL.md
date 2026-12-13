@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Runs cross-vendor code review on request, for 'sol loop' or before any PR.
+description: Use for code reviews, 'sol loop' or before opening a PR. Seek cross-vendor review.
 ---
 
 Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) `sol-loop`

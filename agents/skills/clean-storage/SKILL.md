@@ -1,6 +1,6 @@
 ---
 name: clean-storage
-description: Frees disk space on request by clearing caches and pruning worktrees.
+description: Use when asked to free disk space, clear caches or prune finished worktrees.
 model: haiku
 context: fork
 ---

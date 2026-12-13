@@ -1,6 +1,6 @@
 ---
 name: nushell
-description: Guides writing and reviewing Nushell, the default for new scripts here.
+description: Use when writing or reviewing Nushell, the default for new scripts here.
 ---
 
 Read the relevant [Nushell book](https://www.nushell.sh/book/thinking_in_nu.html)

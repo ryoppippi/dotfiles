@@ -1,6 +1,6 @@
 ---
 name: report-upstream-bug
-description: Creates a minimal repro or files an upstream bug report on request.
+description: Use when asked for a minimal repro of an upstream bug or to report it.
 ---
 
 Confirm the bug on the latest release against a working baseline. Check for
