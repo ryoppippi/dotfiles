@@ -10,7 +10,14 @@
 {
   imports = [
     # AI tools
-    ./ai-tools.nix
+    (import ./ai-tools.nix {
+      inherit
+        pkgs
+        lib
+        config
+        dotfilesDir
+        ;
+    })
 
     # Fish shell plugin configuration
     (import ./fish {

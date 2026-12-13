@@ -17,7 +17,10 @@ let
   # requirement then names the certificate rather than a per-build hash.
   codex = pkgs.llm-agents.codex;
   codexSignedDir = "${config.xdg.dataHome}/codex-signed";
-  codexSigningIdentity = "Apple Development: Ryotaro Kimura (24NNYUUHGN)";
+  signCodex = import ./sign.nix {
+    inherit pkgs;
+    directory = codexSignedDir;
+  };
   # Points at the signed copy. Linking `share` keeps the shell completions and
   # roots the original package, whose ripgrep and libraries the copy still uses.
   codexSigned = pkgs.runCommand "codex-signed-${codex.version}" { meta.mainProgram = "codex"; } ''
@@ -152,26 +155,7 @@ in
     # longer verifies. Without the identity (another machine) the copy stays
     # ad-hoc signed, which behaves as the store package did.
     activation.signCodex = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      src=${codex}/libexec/codex
-      dest=${lib.escapeShellArg codexSignedDir}
-      identity=${lib.escapeShellArg codexSigningIdentity}
-      if [ "$(cat "$dest/.source" 2>/dev/null)" != "$src" ] \
-        || ! /usr/bin/codesign --verify --strict "$dest/bin/codex" 2>/dev/null; then
-        mkdir -p "$(dirname "$dest")"
-        tmp=$(mktemp -d "$dest.XXXXXX")
-        cp -R "$src/." "$tmp/"
-        chmod -R u+w "$tmp"
-        if /usr/bin/security find-identity -v -p codesigning | grep -qF "\"$identity\""; then
-          for bin in "$tmp"/bin/*; do
-            /usr/bin/codesign --force --sign "$identity" "$bin"
-          done
-        else
-          echo "signCodex: signing identity '$identity' not found; keeping the ad-hoc signature" >&2
-        fi
-        echo "$src" > "$tmp/.source"
-        rm -rf "$dest"
-        mv "$tmp" "$dest"
-      fi
+      ${lib.getExe signCodex}
     '';
 
     # merge-config.nu explains why this is a merge rather than a copy: the

@@ -9,6 +9,8 @@ let
   jq = lib.getExe pkgs.jq;
   inherit (config.home) sessionVariables;
 
+  bin = "${config.home.profileDirectory}/bin";
+
   telemetryEnv = {
     T3CODE_TELEMETRY_ENABLED = "false";
     T3CODE_OTEL_SDK_DISABLED = "true";
@@ -62,8 +64,7 @@ let
     };
     worktreeCleanup = null;
 
-    # Agent versions are pinned through llm-agents, so upstream update notices
-    # are noise.
+    # Nix manages both the pinned agents and the optional T3 profile.
     enableProviderUpdateChecks = false;
 
     enableDeviceSupport = true;
@@ -74,9 +75,8 @@ let
     guestSharingEnabled = true;
     linkedEnvironmentsEnabled = true;
 
-    # Pinning store paths stops T3 Code from resolving agents through PATH, where
-    # self-updating installs in ~/.local/bin would shadow the Nix-managed
-    # binaries.
+    # Resolve the user profile at launch so remote updates reach new sessions
+    # without letting self-updating installs in ~/.local/bin shadow Nix.
     #
     # T3 Code rejects the whole settings.json when an instance lacks `driver`,
     # so every entry names its driver explicitly. `displayName` is pinned too:
@@ -96,7 +96,7 @@ let
           claudeAgent = {
             displayName = "Rork Claude";
             config = {
-              binaryPath = lib.getExe pkgs.claude-code;
+              binaryPath = "${bin}/claude";
               homePath = sessionVariables.CLAUDE_CONFIG_DIR;
             };
           };
@@ -104,7 +104,7 @@ let
             driver = "claudeAgent";
             displayName = "P0 Personal Claude";
             config = {
-              binaryPath = lib.getExe pkgs.claude-code;
+              binaryPath = "${bin}/claude";
               homePath = "${config.xdg.configHome}/claude-personal-0";
             };
           };
@@ -112,29 +112,28 @@ let
             driver = "claudeAgent";
             displayName = "P1 Personal Claude";
             config = {
-              binaryPath = lib.getExe pkgs.claude-code;
+              binaryPath = "${bin}/claude";
               homePath = "${config.xdg.configHome}/claude-personal-1";
             };
           };
           codex = {
             displayName = "Codex";
             config = {
-              # The re-signed copy from the codex module, so keychain access works.
-              binaryPath = "${config.home.profileDirectory}/bin/codex";
+              binaryPath = "${bin}/codex";
               homePath = sessionVariables.CODEX_HOME;
             };
           };
           antigravity = {
             displayName = "Antigravity";
-            config.binaryPath = lib.getExe pkgs.llm-agents.antigravity-cli;
+            config.binaryPath = "${bin}/agy";
           };
           opencode = {
             displayName = "OpenCode";
-            config.binaryPath = lib.getExe pkgs.llm-agents.opencode2;
+            config.binaryPath = "${bin}/opencode";
           };
           pi = {
             displayName = "Pi";
-            config.binaryPath = lib.getExe pkgs.llm-agents.pi;
+            config.binaryPath = "${bin}/pi";
           };
         };
   };

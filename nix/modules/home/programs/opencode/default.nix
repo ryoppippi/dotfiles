@@ -12,17 +12,6 @@ let
   settingsFile = builtins.toFile "opencode-settings.json" (builtins.readFile ./settings.json);
   cliSettingsFile = builtins.toFile "opencode-cli.json" (builtins.readFile ./cli.json);
 
-  # llm-agents installs v2 as `opencode2` so it can coexist with v1; we only
-  # install v2, so expose it under its upstream name as well.
-  opencode = pkgs.symlinkJoin {
-    name = "opencode-${pkgs.llm-agents.opencode2.version}";
-    paths = [ pkgs.llm-agents.opencode2 ];
-    postBuild = ''
-      ln -s opencode2 $out/bin/opencode
-    '';
-    meta.mainProgram = "opencode";
-  };
-
   # OpenCode writes back to its own config (cli.json holds TUI state), so merge
   # the managed keys into a mutable file instead of symlinking a store path.
   mergeJson = name: source: ''
@@ -57,8 +46,6 @@ let
   '';
 in
 {
-  home.packages = lib.mkAfter [ opencode ];
-
   home.activation.configureOpenCodeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     mkdir -p "${opencodeConfigDir}"
     ${mergeJson "opencode.json" settingsFile}
