@@ -28,7 +28,7 @@ test when possible.
   bug in `ryoppippi-bug-repro`, named for the symptom. Use the MIT licence
   with the user's GitHub name and current year.
 - Push the repro, file the issue with its URL, then push the issue link to
-  the README. Keep commands identical in both and reread the issue after edits.
+  the README. Keep commands identical in both.
 - Disable issues and projects on the repro. Set
   `pull_request_creation_policy=collaborators_only` and tell the user the
   Settings checkbox removes the pull request tab.
