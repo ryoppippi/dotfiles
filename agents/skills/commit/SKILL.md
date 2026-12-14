@@ -11,8 +11,8 @@ together.
   `git apply --cached`. Never stage interactively.
 - Use `<type>(<scope>): <subject>` and a body explaining the cause and choice
   of fix. Add `[ci skip]` only where allowed and CI is unnecessary.
-- Check `git show HEAD` and `git diff --check`. Commit published review fixes
-  separately. Amend only unpublished mistakes or on request.
+- Run `git diff --check`. Commit published review fixes separately. Amend
+  only unpublished mistakes or on request.
 
 `push` defaults to `false`. For “commit and push” (`push=true`), branch off
 `main` or `master` unless direct pushes are allowed. Push after all commits,
