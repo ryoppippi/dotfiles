@@ -10,7 +10,6 @@ let
     nix-claude-code
     nix-bun
     bun2nix
-    gh-nippou
     t3-limits
     brew-nix
     omniwm
@@ -31,7 +30,6 @@ import nixpkgs {
     })
     nix-bun.overlays.default
     bun2nix.overlays.default
-    gh-nippou.overlays.default
     (_final: _prev: {
       t3-limits = t3-limits.packages.${system}.default;
     })

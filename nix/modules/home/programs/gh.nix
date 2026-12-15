@@ -16,7 +16,6 @@
       pkgs.gh-stack
 
       # Custom extensions from overlay
-      pkgs.gh-nippou
       pkgs.gh-user-stars
       pkgs.gh-triage
     ];

@@ -71,15 +71,6 @@
     # nixpkgs is not followed, so hk comes from the ryoppippi.cachix.org build.
     repo-hooks.url = "github:x-ryoppippi/repo-hooks.nix";
 
-    gh-nippou = {
-      url = "github:ryoppippi/gh-nippou";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
-
     t3-limits = {
       url = "github:ryoppippi/t3-limits";
       inputs = {
