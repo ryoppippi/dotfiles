@@ -127,6 +127,11 @@ let
             displayName = "Antigravity";
             config.binaryPath = "${bin}/agy";
           };
+          grok = {
+            displayName = "Grok";
+            enabled = false;
+            config.binaryPath = "${bin}/grok";
+          };
           opencode = {
             displayName = "OpenCode";
             config.binaryPath = "${bin}/opencode";
