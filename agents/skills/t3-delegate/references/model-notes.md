@@ -1,0 +1,14 @@
+# Model preferences
+
+These are working preferences, not benchmark results. Replace a note when
+experience changes it. Only update this file when the user asks.
+
+| Task                                   | Preference                                            |
+| -------------------------------------- | ----------------------------------------------------- |
+| Investigation and codebase exploration | Luna                                                  |
+| General implementation                 | Luna, Ember, DeepSeek or Astra (low or medium effort) |
+| Performance optimisation               | Neon                                                  |
+| Code review                            | Fable or Opus                                         |
+
+Astra at low or medium effort has worked out inexpensive overall.
+There is no established winner between Luna and Astra at low effort.
