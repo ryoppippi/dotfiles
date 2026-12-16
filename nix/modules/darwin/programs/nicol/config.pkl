@@ -1,0 +1,47 @@
+// Nicol configuration migrated from Velja
+local ardia = "com.ardia.browser"
+local safari = "com.apple.Safari"
+local arc = "company.thebrowser.Browser"
+local chrome = "com.google.Chrome"
+
+defaultBrowser = ardia
+pickerModifier = "option"
+idleExitSeconds = 3
+stripTrackingParams = true
+
+// Browsers shown in the picker menu (Option + click)
+browsers = new Listing {
+  new { name = "Ardia"; bundleId = ardia }
+  new { name = "Safari"; bundleId = safari }
+  new { name = "Arc"; bundleId = arc }
+  new { name = "Google Chrome"; bundleId = chrome }
+}
+
+// App routing rules migrated from Velja
+rules = new Listing {
+  // Figma
+  new {
+    hosts = new Listing { "*.figma.com" }
+    browser = "com.figma.Desktop"
+  }
+  // Discord
+  new {
+    hosts = new Listing { "discord.com"; "discord.gg"; "discordapp.com" }
+    browser = "com.hnc.Discord"
+  }
+  // Zoom
+  new {
+    hosts = new Listing { "*.zoom.us" }
+    browser = "us.zoom.xos"
+  }
+  // Apple Music
+  new {
+    hosts = new Listing { "music.apple.com" }
+    browser = "com.apple.Music"
+  }
+  // App Store
+  new {
+    hosts = new Listing { "apps.apple.com"; "itunes.apple.com" }
+    browser = "com.apple.AppStore"
+  }
+}

@@ -346,6 +346,7 @@ in
       "google-drive"
       "grok-bot"
       "karabiner-elements"
+      "x-ryoppippi/tap/nicol"
       "ollama-app"
       "openvpn-connect"
       "orbstack"
@@ -385,7 +386,6 @@ in
       "TestFlight" = 899247664;
       "The Unarchiver" = 425424353;
       "Userscripts" = 1463298887;
-      "Velja" = 1607635845;
       "WhatsApp" = 310633997;
       "uBlacklist for Safari" = 1547912640;
     };
