@@ -286,11 +286,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797397811,
-        "narHash": "sha256-VMFjVBhuCpDWqlwlfwJw9DkxMaRQbUL3yLAniV8wYB8=",
+        "lastModified": 1797408944,
+        "narHash": "sha256-9RHLSM3PtqEIpdzFtqwtlHh+SLWdUk9IMS1ijZ5H1ck=",
         "owner": "ryoppippi",
         "repo": "nix-bun",
-        "rev": "c96ea73af2a48a9448145a04c170c460458f0e7b",
+        "rev": "aca1bb1fae4fc9ca87a8004765905aa346628e69",
         "type": "github"
       },
       "original": {
