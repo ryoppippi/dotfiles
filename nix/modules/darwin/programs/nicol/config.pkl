@@ -1,7 +1,6 @@
 // Nicol configuration migrated from Velja
 local ardia = "com.ardia.browser"
 local safari = "com.apple.Safari"
-local arc = "company.thebrowser.Browser"
 local chrome = "com.google.Chrome"
 
 defaultBrowser = ardia
@@ -13,7 +12,6 @@ stripTrackingParams = true
 browsers = new Listing {
   new { name = "Ardia"; bundleId = ardia }
   new { name = "Safari"; bundleId = safari }
-  new { name = "Arc"; bundleId = arc }
   new { name = "Google Chrome"; bundleId = chrome }
 }
 

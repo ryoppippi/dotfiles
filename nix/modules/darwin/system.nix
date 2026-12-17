@@ -328,7 +328,6 @@ in
     casks = [
       "1password"
       "anomalyco/tap/hex"
-      "arc"
       "ardia-browser/tap/ardia"
       "arto-app/tap/arto"
       "audacity"
