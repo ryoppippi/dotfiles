@@ -127,10 +127,9 @@ let
             displayName = "Antigravity";
             config.binaryPath = "${bin}/agy";
           };
-          grok = {
-            displayName = "Grok";
-            enabled = false;
-            config.binaryPath = "${bin}/grok";
+          cursor = {
+            displayName = "Cursor";
+            config.binaryPath = "${bin}/cursor-agent";
           };
           opencode = {
             displayName = "OpenCode";

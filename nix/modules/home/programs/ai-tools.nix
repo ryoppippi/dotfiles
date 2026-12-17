@@ -43,7 +43,6 @@ in
         exec just --justfile ${lib.escapeShellArg "${dotfilesDir}/justfile"} update-t3-tools
       '';
     })
-    pkgs.llm-agents.grok
     pkgs.llm-agents.pi
     pkgs.t3-limits
   ];

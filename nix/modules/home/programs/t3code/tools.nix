@@ -3,6 +3,7 @@ let
   inherit (pkgs) lib;
   packages = {
     claude = pkgs.claude-code;
+    cursor-agent = pkgs.llm-agents.cursor-agent;
     agy = pkgs.llm-agents.antigravity-cli;
     inherit (pkgs.llm-agents) opencode pi;
   };
