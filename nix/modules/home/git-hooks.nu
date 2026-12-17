@@ -38,17 +38,22 @@ def mid-operation []: nothing -> bool {
 }
 
 # Re-apply whatever the changed set implies. `occasion` only shapes the message.
-def apply-implied [range: string, occasion: string = '']: nothing -> nothing {
+# With `remind` the switch is only announced: it asks for sudo, and a pull is
+# often run by a tool rather than by hand, so an unattended pull must not raise
+# an authentication prompt.
+def apply-implied [range: string, occasion: string = '', --remind]: nothing -> nothing {
     let files = changed $range
 
     if ($files | any {|path| $path =~ $NIX_PATTERN }) {
         # The system should only ever run what main holds; a feature branch or
         # worktree would otherwise activate unmerged configuration.
-        if (^git branch --show-current | str trim) == 'main' {
+        if (^git branch --show-current | str trim) != 'main' {
+            print $"Nix configuration changed($occasion), but not on main. Skipping switch."
+        } else if $remind {
+            print $"Nix configuration changed($occasion). Run `just switch` to apply it."
+        } else {
             print $"Nix configuration changed($occasion). Applying changes..."
             ^nix run .#switch
-        } else {
-            print $"Nix configuration changed($occasion), but not on main. Skipping switch."
         }
     }
 
@@ -76,7 +81,7 @@ def post-checkout [args: list<string>]: nothing -> nothing {
 }
 
 def post-merge []: nothing -> nothing {
-    apply-implied 'HEAD@{1}..HEAD'
+    apply-implied 'HEAD@{1}..HEAD' --remind
 }
 
 # git passes either `rebase` or `amend`; amend is post-commit's job.
@@ -84,7 +89,7 @@ def post-rewrite [args: list<string>]: nothing -> nothing {
     if ($args | get --optional 0) != 'rebase' {
         return
     }
-    apply-implied 'ORIG_HEAD..HEAD' ' after rebase'
+    apply-implied 'ORIG_HEAD..HEAD' ' after rebase' --remind
 }
 
 def main [hook: string, ...args: string]: nothing -> nothing {
