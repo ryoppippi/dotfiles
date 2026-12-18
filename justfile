@@ -20,10 +20,6 @@ update:
 update-ai-tools:
     gh-nix nix run .#update-ai-tools
 
-# Refresh the AI CLIs for T3 Code and the terminal without sudo
-update-t3-tools:
-    gh-nix nix run --no-write-lock-file .#update-t3-tools
-
 # Re-resolve the external skill pins in registry/sources/
 skills-sources-lock:
     gh-nix nix run .#skills-sources-lock

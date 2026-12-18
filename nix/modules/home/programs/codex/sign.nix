@@ -1,7 +1,6 @@
 {
   pkgs,
   directory,
-  requireIdentity ? false,
 }:
 let
   identity = "Apple Development: Ryotaro Kimura (24NNYUUHGN)";
@@ -32,8 +31,7 @@ pkgs.writeShellApplication {
         /usr/bin/codesign --verify --strict "$bin"
       done
     else
-      echo "sign-codex: signing identity '$identity' not found" >&2
-      ${if requireIdentity then "exit 1" else ''echo "Keeping the ad-hoc signature" >&2''}
+      echo "sign-codex: signing identity '$identity' not found; keeping the ad-hoc signature" >&2
     fi
     echo "$src" > "$tmp/.source"
     rm -rf "$dest"

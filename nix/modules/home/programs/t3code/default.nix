@@ -64,7 +64,8 @@ let
     };
     worktreeCleanup = null;
 
-    # Nix manages both the pinned agents and the optional T3 profile.
+    # Agent versions are pinned through llm-agents, so upstream update notices
+    # are noise.
     enableProviderUpdateChecks = false;
 
     enableDeviceSupport = true;
@@ -77,8 +78,8 @@ let
     workflowsEnabled = true;
     simlockDeviceHostsEnabled = true;
 
-    # Resolve the user profile at launch so remote updates reach new sessions
-    # without letting self-updating installs in ~/.local/bin shadow Nix.
+    # The Home Manager profile rather than store paths, so a switch reaches new
+    # sessions and self-updating installs in ~/.local/bin never shadow Nix.
     #
     # T3 Code rejects the whole settings.json when an instance lacks `driver`,
     # so every entry names its driver explicitly. `displayName` is pinned too:

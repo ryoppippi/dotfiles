@@ -85,16 +85,8 @@ works on its own.
 | `just fmt`                 | Run treefmt (`--fail-on-change` is what CI runs)                  |
 | `just update`              | Update every flake input                                          |
 | `just update-ai-tools`     | Update only the `llm-agents` input                                |
-| `just update-t3-tools`     | Refresh the AI CLIs shared by T3 Code and the terminal            |
 | `just skills-sources-lock` | Re-resolve the external skill pins in `registry/sources/`         |
 | `just nvim-lock`           | Pin new Neovim plugins with nvimx (`--update` moves them all)     |
-
-Run `t3-update` from any directory or use the `t3-update` skill. It resolves
-`llm-agents` and `nix-claude-code` in a temporary lock file without sudo.
-New T3 sessions and terminal commands (`claude`, `codex`, `agy`, `opencode`,
-`opencode2` and `pi`) use the updated profile across switches. Running
-processes keep their versions. Unlink `~/.local/state/nix/profiles/t3-tools`
-to resume using the dotfiles pins.
 
 Scheduled GitHub Actions open PRs for flake inputs, overlays, and skill pins.
 
