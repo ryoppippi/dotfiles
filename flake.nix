@@ -38,11 +38,6 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    nix-claude-code = {
-      url = "github:ryoppippi/nix-claude-code";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # nixpkgs is not followed, so the package comes from the ryoppippi.cachix.org build.
     secure-enclave-key = {
       url = "github:x-ryoppippi/secure-enclave-key";
