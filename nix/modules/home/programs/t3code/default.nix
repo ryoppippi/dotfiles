@@ -74,6 +74,8 @@ let
     # both ends have `linkedEnvironmentsEnabled` on.
     guestSharingEnabled = true;
     linkedEnvironmentsEnabled = true;
+    workflowsEnabled = true;
+    simlockDeviceHostsEnabled = true;
 
     # Resolve the user profile at launch so remote updates reach new sessions
     # without letting self-updating installs in ~/.local/bin shadow Nix.
