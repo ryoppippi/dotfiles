@@ -1,7 +1,7 @@
 # Review inside T3 Code
 
 Use `t3-delegate` with `role: "review"`. Pick a cross-vendor reviewer from
-`model-notes.md` (default primary gate: Codex `astra` at `high` effort on
+`~/.config/agent-skills/model-notes.md` when present (default primary gate: Codex `astra` at `high` effort on
 Review #1 and `medium` on rechecks; for stateful, concurrent or cross-area
 changes, run `gemini-helium` at `high` or `xhigh` in parallel and merge
 findings into one ledger). Frame Codex `astra` prompts strictly around defensive
