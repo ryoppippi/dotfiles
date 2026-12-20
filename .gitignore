@@ -37,3 +37,6 @@ result
 .devenv
 .devenv.flake.nix
 devenv.lock
+
+# Private overlay checkout (dotfiles-private); absent in public clones.
+/private/

@@ -12,7 +12,3 @@ experience changes it. Only update this file when the user asks.
 
 Astra at low or medium effort has worked out inexpensive overall.
 There is no established winner between Luna and Astra at low effort.
-
-I subscribe to the $40 OpenCode Go plan. For investigation and implementation,
-prefer Ember or DeepSeek Flash when the plan covers them, quota remains and they
-meet the quality required for the task.

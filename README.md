@@ -18,6 +18,7 @@ ryoppippi's dotfiles, managed as a Nix flake: nix-darwin plus Home Manager on ma
 - `fish/`, `nvim/`, `karabiner/` — plain config, symlinked or generated into place by Home Manager
 - `agents/AGENTS.md`, `agents/shared/`, `agents/skills/` — global instructions, their fragments, and skills shared by Claude Code and Codex
 - `registry/sources/` — pinned external skill repositories
+- `private/` — optional gitignored private overlay checkout loaded when present; absent in public clones
 
 ## Setup
 

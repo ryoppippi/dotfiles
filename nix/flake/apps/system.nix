@@ -49,6 +49,18 @@
       nixBuildFlags = lib.optionalString isDarwin " --accept-flake-config";
       darwinBuildFlags = lib.optionalString isDarwin " --option accept-flake-config true";
 
+      # Load the gitignored private overlay when it is checked out, so public
+      # clones keep evaluating from the git tree while local machines include it.
+      flakeRefHelper = ''
+        def flake-ref [target: string] {
+          if ("private" | path exists) {
+            $"path:.#($target)"
+          } else {
+            $".#($target)"
+          }
+        }
+      '';
+
       # A full rebuild outlasts sudo's timestamp timeout, so keep refreshing it.
       # The job is a thread inside this process rather than bash's detached
       # subshell, so it needs no exit trap — it dies when the script does.
@@ -73,13 +85,14 @@
           program = toString (
             writeNu (if isDarwin then "darwin-build" else "home-manager-build") ''
               ${isAgentCheck}
+              ${flakeRefHelper}
 
               def --wrapped main [...args: string] {
                 print "Building ${kind} configuration..."
                 if (is-ai-agent) {
-                  ^nix build .#${buildTarget}${nixBuildFlags} ...$args
+                  ^nix build (flake-ref "${buildTarget}")${nixBuildFlags} ...$args
                 } else {
-                  ^${nom} build .#${buildTarget}${nixBuildFlags} ...$args
+                  ^${nom} build (flake-ref "${buildTarget}")${nixBuildFlags} ...$args
                 }
                 print "Build successful! Run 'just switch' to apply."
               }
@@ -92,6 +105,7 @@
           program = toString (
             writeNu (if isDarwin then "darwin-switch" else "home-manager-switch") ''
               ${isAgentCheck}
+              ${flakeRefHelper}
               ${sudoKeepAlive}
 
               def --wrapped main [...args: string] {
@@ -100,16 +114,16 @@
                 if (is-ai-agent) {
                   ${
                     if isDarwin then
-                      "^sudo --preserve-env=NIX_CONFIG ${darwinRebuild} switch --flake .#${hostname}${darwinBuildFlags} ...$args"
+                      ''^sudo --preserve-env=NIX_CONFIG ${darwinRebuild} switch --flake (flake-ref "${hostname}")${darwinBuildFlags} ...$args''
                     else
-                      "^nix run nixpkgs#home-manager -- switch --flake .#${homeConfigName} ...$args"
+                      ''^nix run nixpkgs#home-manager -- switch --flake (flake-ref "${homeConfigName}") ...$args''
                   }
                 } else {
                   ${
                     if isDarwin then
-                      "^sudo --preserve-env=NIX_CONFIG ${darwinRebuild} switch --flake .#${hostname}${darwinBuildFlags} ...$args o+e>| ^${nom}"
+                      ''^sudo --preserve-env=NIX_CONFIG ${darwinRebuild} switch --flake (flake-ref "${hostname}")${darwinBuildFlags} ...$args o+e>| ^${nom}''
                     else
-                      "^nix run nixpkgs#home-manager -- switch --flake .#${homeConfigName} ...$args o+e>| ^${nom}"
+                      ''^nix run nixpkgs#home-manager -- switch --flake (flake-ref "${homeConfigName}") ...$args o+e>| ^${nom}''
                   }
                 }
                 ${lib.optionalString isDarwin "^/run/current-system/brew-bundle"}

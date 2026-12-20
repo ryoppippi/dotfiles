@@ -7,6 +7,9 @@
   fish-na,
   ...
 }:
+let
+  privateHome = ../../../../private/nix/modules/home;
+in
 {
   imports = [
     # AI tools
@@ -122,22 +125,11 @@
         ;
     })
 
-    # OpenCode configuration
-    (import ./opencode {
-      inherit
-        pkgs
-        lib
-        config
-        ;
-    })
-
     # Pip configuration
     ./pip.nix
 
-    # T3 Code configuration
-    ./t3code
-
     # Vite+ prefers the dev shell's Node.js and package managers
     ./vite-plus.nix
-  ];
+  ]
+  ++ (if builtins.pathExists privateHome then [ (import privateHome) ] else [ ]);
 }

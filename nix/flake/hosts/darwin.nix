@@ -141,6 +141,12 @@ in
             };
         };
       }
-    ];
+    ]
+    ++ (
+      if builtins.pathExists ../../../private/nix/modules/darwin then
+        [ (import ../../../private/nix/modules/darwin) ]
+      else
+        [ ]
+    );
   };
 }

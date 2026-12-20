@@ -7,10 +7,11 @@ Use `orchestrator_capabilities` and `t3-limits` to choose from the live
 catalogue. Set `target.model` explicitly. Try deferred tools by name. If the
 requested route is unavailable, report it without switching providers or CLIs.
 
-- When the user leaves the choice open, read [model notes](references/model-notes.md)
-  for task preferences. Use only available models and effort levels. Avoid
-  providers near their limit and prefer the eligible account whose window
-  resets soonest.
+- When the user leaves the choice open, read
+  `~/.config/agent-skills/model-notes.md` if it exists, otherwise read
+  [model notes](references/model-notes.md), for task preferences. Use only
+  available models and effort levels. Avoid providers near their limit and
+  prefer the eligible account whose window resets soonest.
 - Give `delegate_task` a self-contained brief with files, decision, constraints
   and expected output. Use `interactionMode: "plan"` and “do not edit files”
   for read-only work. Edits require an edit-capable parent. Never escalate
