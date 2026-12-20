@@ -45,6 +45,9 @@ in
         ;
     })
 
+    # Antigravity global rules (~/.gemini/config/AGENTS.md)
+    ./antigravity
+
     # GitHub CLI configuration
     (import ./gh.nix {
       inherit
