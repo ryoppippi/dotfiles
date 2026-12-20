@@ -14,7 +14,11 @@ Use one service for the missing evidence. Prefer keyless or connected tools.
 
 ## Direct API calls
 
-Keep keys in the parent. Use Bun and [`exa-js`](https://exa.ai/docs/sdks/typescript-sdk-specification.md)
+If `~/.config/agent-skills/web-fetch-proxy.md` exists (or `EXA_BASE_URL` /
+`TINYFISH_*_BASE_URL` are set), use those local loopback proxy endpoints with
+their placeholder key instead of reading secrets via `op read`.
+
+Otherwise, keep keys in the parent. Use Bun and [`exa-js`](https://exa.ai/docs/sdks/typescript-sdk-specification.md)
 with `op://keys/EXA_API_KEY/credential`. For TinyFish [Search](https://docs.tinyfish.ai/search-api/reference.md)
 or Fetch use `op://Employee/TINYFISH_API_KEY/credential`.
 
