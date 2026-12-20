@@ -19,6 +19,8 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    crane.url = "github:ipetkov/crane";
+
     nix-darwin = {
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";

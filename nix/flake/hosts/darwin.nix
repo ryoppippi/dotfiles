@@ -30,6 +30,9 @@ in
 {
   flake.darwinConfigurations.${username} = nix-darwin.lib.darwinSystem {
     inherit system;
+    specialArgs = {
+      inherit (inputs) crane;
+    };
 
     modules = [
       { nixpkgs.pkgs = darwinPkgs; }
