@@ -8,11 +8,19 @@ Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) `sol-loop`
 
 ## Reviewer
 
-Use one reviewer, with no further delegation. Honour the user's model
-(`sol loop` means Codex `sol`). Otherwise use the latest in these families.
+Honour the user's model (`sol loop` means Codex `sol`). Otherwise pick a
+cross-vendor reviewer with no further delegation:
 
-- From Claude, use Codex `sol`, then `astra`.
-- From Codex, use Claude `opus`. Reserve `fable` for genuinely hard reviews.
+- Primary gate (from Claude, Neon, OpenCode or other non-Codex hosts): Codex
+  `astra` at `high` effort for Review #1 (`medium` for Recheck #2+ sign-off).
+- From Codex: `gemini-helium` (`high` or `xhigh`) first for thorough
+  cross-file/state review; `gemini-4-neon` or `muse-ember-1.1` (`high`) as
+  fallbacks.
+- Dual review (for stateful, concurrent or cross-area changes): run Codex
+  `astra` (`high` on Review #1, `medium` on rechecks) and `gemini-helium`
+  (`high` or `xhigh`) in parallel and merge their findings into one ledger.
+- High-stakes or security-sensitive changes: escalate to `claude-mythos-5-2`
+  (`high`, dedicated API) alongside Codex `astra` (`high`).
 
 In T3 Code use [the review route](references/inside-t3.md). Elsewhere use
 `ask-other-agent` for read-only CLI flags with the selected family. Report
