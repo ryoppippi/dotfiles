@@ -6,7 +6,7 @@
   ...
 }:
 let
-  fishPath = lib.getExe pkgs.fish;
+  fishPath = "/run/current-system/sw/bin/fish";
 in
 { config, ... }:
 let
