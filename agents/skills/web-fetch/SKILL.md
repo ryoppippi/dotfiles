@@ -6,8 +6,8 @@ description: Use when given a URL or asked to look something up on the web, X/Tw
 ## Search
 
 Start with Codex Web Search in Codex or `WebSearch` in Claude Code.
-Delegate bulky reading to a native subagent without a browser. Keep
-verbatim material in the parent.
+Follow the global delegation rules for bulky reading. Keep the worker off
+the browser and verbatim material in the parent.
 
 - In Claude Code, when sources conflict or need independent verification,
   ask the latest Codex `luna` to use native search and return primary URLs.

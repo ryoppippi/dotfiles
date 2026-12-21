@@ -1,10 +1,9 @@
 # Review inside T3 Code
 
-Use `t3-delegate` with `role: "review"`. Pick a cross-vendor reviewer from
-`~/.config/agent-skills/model-notes.md` when present (default primary gate: Codex `astra` at `high` effort on
-Review #1 and `medium` on rechecks; for stateful, concurrent or cross-area
-changes, run `gemini-helium` at `high` or `xhigh` in parallel and merge
-findings into one ledger). Frame Codex `astra` prompts strictly around defensive
+Use `t3-delegate` with `role: "review"`. Follow the reviewer selection and
+recheck order in `~/.config/agent-skills/model-notes.md` when present.
+Otherwise use the reviewer rules in [review-loop](../SKILL.md).
+Frame Codex `astra` prompts strictly around defensive
 functional correctness, regression safety, external API contracts and
 invariant/race verification — avoid words such as `"adversarial"`, `"exploit"`,
 `"security bypass"` or `"malicious"`, which trigger safety refusals. Tell

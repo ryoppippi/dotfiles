@@ -16,9 +16,11 @@ cross-vendor reviewer with no further delegation:
 - From Codex: `gemini-helium` (`high` or `xhigh`) first for thorough
   cross-file/state review; `gemini-4-neon` or `muse-ember-1.1` (`high`) as
   fallbacks.
-- Dual review (for stateful, concurrent or cross-area changes): run Codex
-  `astra` (`high` on Review #1, `medium` on rechecks) and `gemini-helium`
+- Dual review (for stateful, concurrent or cross-area changes): on Review #1, run Codex
+  `astra` (`high`) and `gemini-helium`
   (`high` or `xhigh`) in parallel and merge their findings into one ledger.
+  For rechecks, run `astra` at `medium` first. Once clean, request final
+  sign-off from `gemini-helium` at `high`.
 - High-stakes or security-sensitive changes: escalate to `claude-mythos-5-2`
   (`high`, dedicated API) alongside Codex `astra` (`high`).
 
