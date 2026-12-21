@@ -54,6 +54,7 @@ let
     };
 
     features = {
+      code_mode = true;
       goals = true;
       memories = true;
       multi_agent = true;

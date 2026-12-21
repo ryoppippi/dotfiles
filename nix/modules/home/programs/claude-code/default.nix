@@ -34,6 +34,7 @@ let
       DISABLE_ERROR_REPORTING = "1";
 
       CLAUDE_CODE_NO_FLICKER = "1";
+      CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1";
     };
     includeCoAuthoredBy = false;
     statusLine = {
