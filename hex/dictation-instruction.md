@@ -1,13 +1,5 @@
 <!--
-Canonical dictation instruction (LLM prompt) for TypeWhisper, migrated from Aqua Voice.
-
-TypeWhisper has no HTTP API for creating workflows/prompt actions, so this cannot
-be synced like the dictionary. It is kept here as the source of truth: paste the
-body below into Settings > Workflows > the "Always" (global fallback) workflow.
-
-Recommended provider: Apple Intelligence (system-resident, no model load, lowest
-latency and zero extra app memory). Gemma 4 (local MLX) is the heavier on-device
-alternative if you prefer it. Both run fully on-device.
+Canonical dictation instruction (LLM post-processing prompt) for Hex.
 -->
 
 If it is non-English dictations, keep the language, for example do not translate Japanese to English.

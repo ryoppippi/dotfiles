@@ -18,3 +18,6 @@ not use that bias, while Global corrections still run on its transcripts.
 `settings.json` holds managed Hex settings as `key: value` pairs, applied with
 `hex settings apply` on every sync; settings it omits keep their values. Unlike
 the dictionary, it is applied even while Hex is stopped.
+
+`dictation-instruction.md` holds the canonical LLM post-processing prompt for
+Hex dictation.
