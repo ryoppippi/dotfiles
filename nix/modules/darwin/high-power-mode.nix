@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, waitForNix, ... }:
 let
   # Energy Mode is High Power only while plugged in with charge to spare, and
   # Automatic otherwise, so a nearly flat battery charges at full speed rather
@@ -35,7 +35,7 @@ let
 in
 {
   launchd.daemons.high-power-mode.serviceConfig = {
-    ProgramArguments = [ "${highPowerMode}" ];
+    ProgramArguments = waitForNix [ "${highPowerMode}" ];
     LaunchEvents."com.apple.notifyd.matching".power-source.Notification =
       "com.apple.system.powersources.source";
     RunAtLoad = true;

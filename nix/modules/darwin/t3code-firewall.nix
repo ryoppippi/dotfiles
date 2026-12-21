@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, waitForNix, ... }:
 let
   t3Port = 3773;
 
@@ -17,7 +17,7 @@ in
   # evaluates, so the system ruleset is left untouched. `-E` enables pf with
   # a reference that keeps it on.
   launchd.daemons.t3code-firewall.serviceConfig = {
-    ProgramArguments = [
+    ProgramArguments = waitForNix [
       "/sbin/pfctl"
       "-E"
       "-a"

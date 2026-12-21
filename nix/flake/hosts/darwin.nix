@@ -32,6 +32,18 @@ in
     inherit system;
     specialArgs = {
       inherit (inputs) crane;
+      # launchd can reject a missing executable before the Nix volume mounts, even with KeepAlive.
+      waitForNix =
+        args:
+        [
+          "/bin/sh"
+          "-c"
+          "/bin/wait4path \"$0\" && exec \"$@\""
+          (nixpkgs.lib.findFirst (
+            arg: nixpkgs.lib.hasPrefix builtins.storeDir (toString arg)
+          ) (throw "Missing Nix store argument") args)
+        ]
+        ++ args;
     };
 
     modules = [

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, waitForNix, ... }:
 let
   # On AC power the Mac never sleeps, lid closed included, so T3 Code stays
   # reachable through T3 Connect. `pmset -c sleep 0` cannot do this: it only
@@ -43,7 +43,7 @@ let
 in
 {
   launchd.daemons.lock-on-lid-close.serviceConfig = {
-    ProgramArguments = [ "${lockOnLidClose}/bin/lock-on-lid-close" ];
+    ProgramArguments = waitForNix [ "${lockOnLidClose}/bin/lock-on-lid-close" ];
     RunAtLoad = true;
     KeepAlive = true;
     StandardOutPath = "/var/log/lock-on-lid-close.log";
@@ -51,7 +51,7 @@ in
   };
 
   launchd.daemons.ac-awake.serviceConfig = {
-    ProgramArguments = [ "${acAwake}" ];
+    ProgramArguments = waitForNix [ "${acAwake}" ];
     LaunchEvents."com.apple.notifyd.matching".power-source.Notification =
       "com.apple.system.powersources.source";
     RunAtLoad = true;
