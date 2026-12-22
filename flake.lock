@@ -390,11 +390,11 @@
     },
     "nixpkgs-gifski": {
       "locked": {
-        "lastModified": 1797573681,
-        "narHash": "sha256-1QkglwJGirVwQPpnfA7wUu94YxgSuf2DrDp+mCcZ+YM=",
+        "lastModified": 1797660249,
+        "narHash": "sha256-B/7tn5r5ogvQL0lENxcGO1ZepE/kLOOkNKWObbX+mBQ=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2aba0900fca9fc9945e1326c1547be52fbb93410",
+        "rev": "d3993734714f486ce9fdf3f3830d57cf0497f2fd",
         "type": "github"
       },
       "original": {
