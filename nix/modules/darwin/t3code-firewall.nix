@@ -2,13 +2,17 @@
 let
   t3Port = 3773;
 
-  # T3 Code's Network access listens on every interface, and on a LAN its
-  # traffic is plain HTTP. Remote clients reach it over Tailscale instead
-  # (Tailscale HTTPS proxies to loopback; direct tailnet traffic arrives on
-  # a utun interface), so the port answers only loopback and utun.
+  # Darwin pf matches exact interface names. Tailscale can move between
+  # numbered tunnels on reconnect, including after this anchor loads.
+  tunnels = builtins.genList (i: "utun${toString i}") 32;
+  interfaces = builtins.concatStringsSep ", " tunnels;
+
+  # Network access exposes plain HTTP on every interface. Keep LAN clients
+  # out while allowing local clients and the Tailscale HTTPS proxy on lo0.
   rules = pkgs.writeText "t3code.pf" ''
     pass in quick on lo0 proto tcp from any to any port ${toString t3Port}
-    pass in quick on utun proto tcp from any to any port ${toString t3Port}
+    pass in quick on { ${interfaces} } inet proto tcp from 100.64.0.0/10 to 100.64.0.0/10 port ${toString t3Port}
+    pass in quick on { ${interfaces} } inet6 proto tcp from fd7a:115c:a1e0::/48 to fd7a:115c:a1e0::/48 port ${toString t3Port}
     block return in quick proto tcp from any to any port ${toString t3Port}
   '';
 in
