@@ -235,16 +235,6 @@ in
         dest = ".config/claude/skills";
         structure = "link";
       };
-      claude-personal-0 = {
-        enable = true;
-        dest = ".config/claude-personal-0/skills";
-        structure = "link";
-      };
-      claude-personal-1 = {
-        enable = true;
-        dest = ".config/claude-personal-1/skills";
-        structure = "link";
-      };
       # Antigravity global skills (~/.gemini/config/skills).
       antigravity = {
         enable = true;
