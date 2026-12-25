@@ -30,11 +30,13 @@ let
     # "Describe Activity Type" only for the length of a meeting — unlike the
     # stale ones this agent exists to override.
     def watched-on-purpose []: nothing -> bool {
+        # Chromium and WebKit (Ardia, Safari) name their video assertions differently
+        let video_locks = ['Video Wake Lock' 'com.apple.WebCore: HTMLMediaElement playback']
         let honoured_apps = [zoom.us FaceTime MSTeams Keynote 'CleanShot X']
         ^/usr/bin/pmset -g assertions
         | parse --regex 'pid \d+\((?<process>[^)]+)\): \[\S+\] \S+ (?<type>\w+) named: "(?<name>[^"]*)"'
         | where type in [NoDisplaySleepAssertion PreventUserIdleDisplaySleep]
-        | any {|a| $a.name == 'Video Wake Lock' or $a.process in $honoured_apps }
+        | any {|a| $a.name in $video_locks or $a.process in $honoured_apps }
     }
 
     def main [] {
