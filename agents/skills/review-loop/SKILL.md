@@ -25,8 +25,8 @@ cross-vendor reviewer with no further delegation:
   (`high`, dedicated API) alongside Codex `astra` (`high`).
 
 In T3 Code use [the review route](references/inside-t3.md). Elsewhere use
-`ask-other-agent` for read-only CLI flags with the selected family. Report
-an unavailable model without substituting another.
+the [read-only CLI flags](../telephone/references/outside-t3.md) for the
+selected family. Report an unavailable model without substituting another.
 
 ## Scope and brief
 

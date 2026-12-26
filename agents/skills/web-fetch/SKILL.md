@@ -13,7 +13,8 @@ the browser and verbatim material in the parent.
   ask the latest Codex `luna` to use native search and return primary URLs.
 - For X search, use Grok's default model and read the URLs with `./tgrab`.
 - In T3 Code, use `t3-delegate` in plan mode for either handoff. Elsewhere
-  use `ask-other-agent` for `codex exec` or `grok -p`.
+  use the [CLI guidance](../telephone/references/outside-t3.md) for `codex exec`
+  or `grok -p`.
 - If a source is missing, choose [one fallback](references/fallbacks.md).
 
 ## Known URL
