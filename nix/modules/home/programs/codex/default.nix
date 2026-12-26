@@ -38,7 +38,6 @@ let
   agentsMdText = import ../agents-md.nix { inherit lib; };
 
   settings = {
-    model = "gpt-6.1-sol";
     approval_policy = "on-request";
     approvals_reviewer = "auto_review";
     allow_login_shell = true;
