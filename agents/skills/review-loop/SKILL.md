@@ -42,6 +42,9 @@ Ask if the paths cannot be separated.
 - Send the repository path, base SHA, diff command, scope, intent, exclusions
   and check results. Require read-only review, no commits, pushes, PR comments
   or subagents. Leave scoped files untouched while waiting.
+- Require a security check in every review and recheck. Within that round's
+  scope, assess changes to trust boundaries, permissions, input handling and
+  exposure of sensitive data.
 
 Ask for broken behaviour, affected callers, missed root causes and unnecessary
 changes. Skip style unless it hides a bug. Require `VERDICT: APPROVE` or
