@@ -1,3 +1,9 @@
+## Coordinating T3 Code Threads
+
+- Before starting substantive work in a top-level thread, check for related active threads with `t3_thread_list` or `t3_thread_search`. Read only relevant context with `t3_thread_read` to confirm overlap, including across projects when they share a task.
+- If work overlaps, use `t3_thread_send` to agree who owns each part before starting the shared work. Continue independent work meanwhile. Share relevant results and reuse existing research and benchmarks.
+- Coordinate directly without asking me to relay messages. Ask me only about conflicting decisions you cannot resolve. Respect private context, explicit scope limits and requests for independent reviews.
+
 ## Delegating Work
 
 - In T3 Code, read `~/.config/agent-skills/model-notes.md` when available before choosing a worker, including a native subagent. Follow the task preferences there unless the user specifies a model. For implementation, do it directly when that will be quicker than briefing a worker and verifying the result.
