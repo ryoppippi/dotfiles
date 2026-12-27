@@ -1,15 +1,22 @@
 ---
 name: telephone
-description: Use '/telephone' or 'テレフォン' to ask all models in parallel, or name one for a second opinion ('/telephone Claude', 'Claude に聞いて'). Also use for 'ask other models', 'vote across models', '他のモデルにも聞いて' or '全モデルに聞いて'.
+description: Use '/telephone' or 'テレフォン' for a panel, '/telephone Claude' for one model, or '/telephone top 5' for the highest-ranked eligible models. Also use for 'ask other models', 'vote across models', 'Claude に聞いて', '他のモデルにも聞いて' or '全モデルに聞いて'.
 ---
 
 Use the current question, decision or artefact unless the user supplies a new one.
 
 ## Who to ask
 
-- `/telephone` sends the same question to every eligible model in parallel.
-  Include all configured pools and every available checkpoint, even within
-  one family. Count each model once across provider instances.
+- Read `~/.config/agent-skills/model-notes.md` and
+  `~/.config/agent-skills/model-ops.md` when present. Respect local usage
+  limits and resolve model names from the live catalogue.
+- `/telephone` asks the configured panel in parallel. Its selection takes
+  precedence over general worker preferences. Without a local panel, pick
+  one current flagship per vendor.
+- Resolve each family to its latest available release across providers.
+  Keep older checkpoints only in pools explicitly marked for full coverage.
+- Finalise the panel before dispatch. Treat provider aliases, reasoning
+  levels and speed modes of the same model as one candidate.
 - A named target restricts the call to that target. `/telephone Claude` asks
   one Claude model only. Honour an exact version or resolve the latest
   release of the requested family. If unavailable, report it without
@@ -17,14 +24,22 @@ Use the current question, decision or artefact unless the user supplies a new on
 - Apply the same selection to natural language requests. A model mentioned
   in the question is only a recipient if the user asks to consult it.
 
+## Ranked selection
+
+- For `/telephone top N`, use `web-fetch` to read the current
+  [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models).
+  Keep the question and local model list private.
+- Match the eligible panel to current releases by family and version.
+  Take at most N distinct models in descending Intelligence Index order,
+  breaking ties by table order. Skip unranked or ambiguous matches.
+- Cite the ranking and report any shortfall. If the ranking is unavailable,
+  stop without dispatching. Never expand to the full panel.
+
 ## Routing
 
-- Inside T3 Code, probe live providers and models with
-  `orchestrator_capabilities`, follow `t3-delegate` for dispatch and quota
-  checks, and read `~/.config/agent-skills/model-notes.md` and
-  `~/.config/agent-skills/model-ops.md` if present. Respect local usage
-  limits. When `omittedModels > 0`, use targeted `search` queries or the
-  local provider catalogue to find missing models.
+- Inside T3 Code, follow `t3-delegate` for dispatch and quota checks.
+  When `orchestrator_capabilities` reports `omittedModels > 0`, look up
+  only missing targets or explicitly configured pools.
 - Use native subagents for eligible models on the current harness.
   Outside T3 Code, use the [CLI guidance](references/outside-t3.md) for
   other providers.

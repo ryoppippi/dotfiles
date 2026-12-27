@@ -1,8 +1,8 @@
 # Outside T3 Code
 
 Keep opinions read-only. Allow edits only for an explicit edit task.
-When only a provider is named, use the latest Codex `luna`, Claude Code
-`fable` or Grok's default model.
+If only a provider is named and no local preference applies, use the latest
+Codex `luna`, Claude Code `fable` or Grok's default model.
 
 ## Codex
 
