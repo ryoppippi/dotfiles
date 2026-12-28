@@ -1,5 +1,5 @@
 use std/assert
-use flake-inputs.nu [root-input first-parent-expressions select-aged-commit]
+use flake-inputs.nu [root-input is-rev-pinned first-parent-expressions select-aged-commit]
 
 def commit [repository: path, date: string, message: string]: nothing -> string {
     with-env {GIT_AUTHOR_DATE: $date, GIT_COMMITTER_DATE: $date} {
@@ -32,6 +32,14 @@ def main [] {
     }
     assert equal (root-input $nodes nixpkgs | get original.ref) nixos-unstable
     assert equal (root-input $nodes missing) null
+
+    assert (
+        is-rev-pinned {original: {owner: nixos, repo: nixpkgs, rev: 4fe25e12eb9f4c744966dd3de5a05246cf098601}}
+    )
+    assert not (is-rev-pinned {original: {owner: nixos, repo: nixpkgs, ref: nixos-unstable}})
+    assert not (
+        is-rev-pinned {original: {owner: ipetkov, repo: crane}, locked: {rev: 4fe25e12eb9f4c744966dd3de5a05246cf098601}}
+    )
 
     let repository = mktemp -d
     try {

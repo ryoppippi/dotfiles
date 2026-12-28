@@ -6,6 +6,12 @@ export def root-input [nodes: record, name: string] {
     $nodes | get $node
 }
 
+# `github:owner/repo/<rev>` leaves `original.ref` empty just like an input that
+# follows its default branch, so only `original.rev` tells the two apart.
+export def is-rev-pinned [node: record]: nothing -> bool {
+    $node.original?.rev? != null
+}
+
 # Git's ~ operator follows first parents; date-filtered commit lists also
 # include merged side branches whose trees can predate the current lock.
 export def first-parent-expressions [revision: string]: nothing -> list<string> {

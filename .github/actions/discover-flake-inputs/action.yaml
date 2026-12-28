@@ -39,7 +39,7 @@ runs:
         SKIP_DELAY_INPUTS: ${{ inputs.skip-delay-inputs }}
         NU_LIB_DIRS: ${{ github.workspace }}/.github/actions
       run: |
-        use flake-inputs.nu root-input
+        use flake-inputs.nu [root-input is-rev-pinned]
 
         def parse-list [raw: string]: nothing -> list<string> {
           $raw | split row -r '\s+' | where { |item| $item | is-not-empty }
@@ -98,6 +98,7 @@ runs:
             match [($name in $excluded) (root-input $nodes $name)] {
               [true, _] => { name: $name, state: 'excluded' }
               [_, null] => { name: $name, state: 'missing' }
+              [_, $node] if (is-rev-pinned $node) => { name: $name, state: 'pinned' }
               [_, $node] => { name: $name, state: 'included', entry: (matrix-entry $name $node ($name in $skip_delay)) }
             }
           }
@@ -107,6 +108,7 @@ runs:
         for candidate in $candidates {
           match $candidate.state {
             'excluded' => (print $"  - ($candidate.name) \(excluded)")
+            'pinned' => (print $"  - ($candidate.name) \(pinned to a revision in flake.nix, skipped)")
             'missing' => (print $"  - ($candidate.name) \(not in flake.lock, skipped)")
             _ => (print $"  - ($candidate.name) ($candidate.entry | reject name | to json --raw)")
           }
