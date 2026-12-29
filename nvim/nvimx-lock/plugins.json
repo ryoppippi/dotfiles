@@ -4,7 +4,7 @@
     "commit": null,
     "inputName": "lazy-nvim",
     "pin": null,
-    "resolvedRef": "refs/tags/v11.17.5",
+    "resolvedRef": "refs/tags/v11.17.6",
     "source": {
       "owner": "folke",
       "repo": "lazy.nvim",
