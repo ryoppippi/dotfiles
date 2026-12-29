@@ -301,11 +301,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798528296,
-        "narHash": "sha256-OG/6ZZOvX4BqW4gFLqiBrRbbOPVLIZGHnxSDY8axRUw=",
+        "lastModified": 1798549814,
+        "narHash": "sha256-tXdGhgsjaqY7BvJ8Hd+gklZBWnGODugWz0AT5awXIBM=",
         "owner": "ryoppippi",
         "repo": "nix-bun",
-        "rev": "e85c498e4c68af1fff8fba5fa414df5579226084",
+        "rev": "c0176bed25c4ca8b313e2861dd7b4ed111b735da",
         "type": "github"
       },
       "original": {
