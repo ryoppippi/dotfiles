@@ -44,12 +44,13 @@ in
           description = "git now";
           command = "git now";
         }
-        {
+        (lib.mkIf (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.wt-cli) {
           key = "I";
           context = "localBranches";
-          description = "gh poi";
-          command = "gh poi";
-        }
+          description = "Preview merged branches with wt poi";
+          command = "wt poi";
+          output = "popup";
+        })
         {
           key = "d";
           context = "worktrees";

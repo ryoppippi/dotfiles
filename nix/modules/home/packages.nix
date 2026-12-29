@@ -45,5 +45,6 @@
       roots
 
     ]
+    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform wt-cli) wt-cli
     ++ lib.optional (!pkgs.stdenv.hostPlatform.isDarwin) trash-cli;
 }

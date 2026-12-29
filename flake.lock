@@ -559,7 +559,8 @@
         "repo-hooks": "repo-hooks",
         "secure-enclave-key": "secure-enclave-key",
         "t3-limits": "t3-limits",
-        "treefmt-nix": "treefmt-nix"
+        "treefmt-nix": "treefmt-nix",
+        "wt": "wt"
       }
     },
     "secure-enclave-key": {
@@ -656,6 +657,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "wt": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798578062,
+        "narHash": "sha256-0cxdlfLkn8DsHOVUJvZ1bIAQCu9j4VO16jGwPsumSfU=",
+        "owner": "x-ryoppippi",
+        "repo": "wt",
+        "rev": "abf886b41b2c03dbdde9ccc4c53877b844a2e819",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-ryoppippi",
+        "repo": "wt",
         "type": "github"
       }
     }

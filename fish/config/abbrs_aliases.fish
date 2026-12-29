@@ -126,7 +126,7 @@ abbr -a -c git pl pull # Pull from remote
 abbr -a -c git wtd wt -D # delete worktree created by git-wt
 
 # gh
-abbr -a ghp 'gh poi'
+command -q wt; and abbr -a ghp 'wt poi'
 abbr -a -c gh pco 'pr checkout'
 abbr -a -c gh pcr 'pr create'
 abbr -a gh-fork-sync "gh repo list --limit 200 --fork --json nameWithOwner --jq '.[].nameWithOwner' | xargs -n1 gh repo sync"

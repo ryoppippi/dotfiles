@@ -10,7 +10,6 @@
       # Extensions available in nixpkgs
       pkgs.gh-markdown-preview
       pkgs.gh-dash
-      pkgs.gh-poi
       pkgs.gh-notify
       pkgs.gh-do
       pkgs.gh-stack
