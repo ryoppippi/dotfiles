@@ -14,7 +14,7 @@ My personal karabiner config built with [karabiner.ts](https://github.com/evan-l
 - **Device definitions**: `devices.ts` - Device identifiers (fixed constants; the Nix sandbox cannot query HID devices)
 - **Utilities**: `utils.ts` - Helper functions for configuration
 - **Base template**: `karabiner.base.json` - Everything Karabiner owns outside the generated rules (profile, devices, simple modifications, fn keys). `writeToProfile` merges the rules into a copy of this file.
-- **Nix module**: `nix/modules/darwin/programs/karabiner/default.nix` - Builds `karabiner.json` with bun2nix and links it to `~/.config/karabiner/karabiner.json`
+- **Nix module**: `nix/modules/darwin/programs/karabiner/default.nix` - Builds the configuration with pnpm and Bun and copies it to `~/.config/karabiner/karabiner.json`
 
 ## Building
 
@@ -32,7 +32,7 @@ The script reads two environment variables, both set by the Nix build:
 To preview the generated rules without touching the live config:
 
 ```bash
-bun install
+pnpm install --frozen-lockfile
 
 # Print the generated profile to stdout without writing anything
 bun run check
@@ -43,9 +43,7 @@ bun run watch
 
 ## Dependencies
 
-npm dependencies are pinned twice: `bun.lock` for Bun and `bun.nix` for Nix. `package.json` runs `bun2nix -o bun.nix` as a `postinstall` script, so any `bun install`/`bun update` keeps the two in sync. `bun2nix` is installed by the Nix module; if it is missing, run `nix run github:nix-community/bun2nix -- -o bun.nix` once.
-
-Editing `package.json` without regenerating `bun.nix` fails the Nix build.
+After changing dependencies, commit `pnpm-lock.yaml` and update the `fetchPnpmDeps` hash in `nix/modules/darwin/programs/karabiner/default.nix`.
 
 ## Key Concepts
 

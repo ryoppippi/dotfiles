@@ -1,8 +1,5 @@
 # Karabiner-Elements configuration, built from karabiner/karabiner.ts.
 #
-# The TypeScript config runs inside a bun2nix derivation: its npm dependencies
-# come from karabiner/bun.nix rather than a node_modules checkout, and the
-# generated karabiner.json lives in the store instead of being committed.
 # karabiner.json is copied rather than linked: Karabiner-Elements 17 refuses a
 # read-only config. Karabiner also writes automatic_backups and assets next to
 # it, so ~/.config/karabiner stays a plain writable directory.
@@ -22,7 +19,7 @@ let
     omniwm = config.programs.omniwm.package;
   };
 
-  karabinerConfig = pkgs.stdenv.mkDerivation {
+  karabinerConfig = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "karabiner-config";
     version = "0-unstable";
 
@@ -34,24 +31,21 @@ let
         (karabinerDir + "/utils.ts")
         (karabinerDir + "/karabiner.base.json")
         (karabinerDir + "/package.json")
-        (karabinerDir + "/bun.lock")
+        (karabinerDir + "/pnpm-lock.yaml")
       ];
     };
 
-    nativeBuildInputs = [ pkgs.bun2nix.hook ];
-
-    bunDeps = pkgs.bun2nix.fetchBunDeps {
-      bunNix = karabinerDir + "/bun.nix";
+    nativeBuildInputs = [
+      pkgs.pnpm
+      pkgs.pnpmConfigHook
+      pkgs.nodejs
+      pkgs.bun
+    ];
+    pnpmDeps = pkgs.fetchPnpmDeps {
+      inherit (finalAttrs) pname src;
+      fetcherVersion = 5;
+      hash = "sha256-YZf7ZVTwkKhQezCO5tlO+gk27lG4bvfrheMy8NOd8rE=";
     };
-
-    # The only lifecycle script is the root postinstall that regenerates
-    # bun.nix, which is meaningless inside the sandbox.
-    dontRunLifecycleScripts = true;
-    # The hook's default phases build and install a compiled executable; this
-    # package produces a JSON file instead.
-    dontUseBunBuild = true;
-    dontUseBunCheck = true;
-    dontUseBunInstall = true;
 
     # karabiner.ts embeds this path into shell_command rules
     env.OMNIWMCTL = lib.getExe' config.programs.omniwm.package "omniwmctl";
@@ -71,11 +65,9 @@ let
       install -Dm644 karabiner.json "$out/karabiner.json"
       runHook postInstall
     '';
-  };
+  });
 in
 {
-  # bun2nix regenerates karabiner/bun.nix from package.json's postinstall hook
-  home.packages = [ pkgs.bun2nix ];
 
   home.activation.prepareKarabinerConfig = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
     # ~/.config/karabiner used to be a symlink to the dotfiles checkout; a

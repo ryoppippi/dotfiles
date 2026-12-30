@@ -8,7 +8,6 @@ let
     nixpkgs-gifski
     llm-agents
     nix-bun
-    bun2nix
     t3-limits
     brew-nix
     omniwm
@@ -25,7 +24,6 @@ import nixpkgs {
       llm-agents = llm-agents.packages.${system};
     })
     nix-bun.overlays.default
-    bun2nix.overlays.default
     (_final: _prev: {
       t3-limits = t3-limits.packages.${system}.default;
     })

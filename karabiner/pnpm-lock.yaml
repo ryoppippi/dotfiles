@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      karabiner.ts:
+        specifier: ^1.38.0
+        version: 1.38.0
+
+packages:
+
+  karabiner.ts@1.38.0:
+    resolution: {integrity: sha512-ZF9fXZWoHuTbwasBj6LDUy4TP447x+onlWrjp5AMYMdJFXac+u832ut1tlhSDrpoy6n4sQzoOaS+3aytByzPRg==}
+
+snapshots:
+
+  karabiner.ts@1.38.0: {}
