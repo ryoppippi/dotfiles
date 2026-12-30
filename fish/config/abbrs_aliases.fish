@@ -84,8 +84,12 @@ abbr -a --set-cursor gswf 'git switch feature/%'
 abbr -a gsm "command git switch main 2>/dev/null || command git switch master"
 abbr -a gpt 'git push --tags'
 abbr -a gr 'git rebase'
-abbr -a gwt 'git wt'
-abbr -a gwtpr 'git wtpr'
+if command -q wt
+    abbr -a gwt wt
+    abbr -a gwtpr 'wt pr'
+    abbr -a -c git wtd wt -d
+    abbr -a ghp 'wt poi'
+end
 # git abbreviations using --command option (fish 4.0+)
 abbr -a -c git a add # Stage files
 abbr -a -c git aa add -a # Stage all modified files
@@ -123,10 +127,8 @@ abbr -a -c git co checkout # Checkout branch/files
 abbr -a -c git cob checkout -b # Create and checkout new branch
 abbr -a -c git sha rev-parse HEAD # Show HEAD commit SHA
 abbr -a -c git pl pull # Pull from remote
-abbr -a -c git wtd wt -D # delete worktree created by git-wt
 
 # gh
-command -q wt; and abbr -a ghp 'wt poi'
 abbr -a -c gh pco 'pr checkout'
 abbr -a -c gh pcr 'pr create'
 abbr -a gh-fork-sync "gh repo list --limit 200 --fork --json nameWithOwner --jq '.[].nameWithOwner' | xargs -n1 gh repo sync"

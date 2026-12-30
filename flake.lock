@@ -663,11 +663,11 @@
     "wt": {
       "flake": false,
       "locked": {
-        "lastModified": 1798578062,
-        "narHash": "sha256-0cxdlfLkn8DsHOVUJvZ1bIAQCu9j4VO16jGwPsumSfU=",
+        "lastModified": 1798597997,
+        "narHash": "sha256-JQHngbDn9hJsN6k/sHIAHOpJSQvDjLiN0SQWyYEAaI8=",
         "owner": "x-ryoppippi",
         "repo": "wt",
-        "rev": "abf886b41b2c03dbdde9ccc4c53877b844a2e819",
+        "rev": "1d68372948165e5ec795fa2c66aacefe3126b4ec",
         "type": "github"
       },
       "original": {

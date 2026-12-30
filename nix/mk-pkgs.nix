@@ -31,7 +31,9 @@ import nixpkgs {
     })
     (import ./overlays/default.nix)
     (final: _prev: {
-      wt-cli = final.callPackage "${inputs.wt}/package.nix" { };
+      wt-cli = final.callPackage "${inputs.wt}/package.nix" {
+        withGitSubcommands = true;
+      };
       comma-auto-pick = final.callPackage ./packages/comma {
         inherit (nix-index-database.packages.${system}) comma-with-db;
       };

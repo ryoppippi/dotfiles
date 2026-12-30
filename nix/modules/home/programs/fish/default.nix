@@ -175,8 +175,9 @@ in
           echo "if status is-interactive; and not set -q T3CODE_THREAD_ID"
           echo "  ${lib.getExe pkgs.tirith} init --shell fish | source"
           echo "end"
-          ${lib.getExe pkgs.git-wt} --init fish
-          ${lib.getExe pkgs.git-wtpr} --init fish
+          ${lib.optionalString (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.wt-cli) ''
+            ${lib.getExe pkgs.wt-cli} --init fish
+          ''}
           echo "set -gx LS_COLORS '$(${lib.getExe pkgs.vivid} generate gruvbox-dark)'"
         } > "$out"
       '';
