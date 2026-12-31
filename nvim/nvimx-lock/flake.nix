@@ -2,7 +2,7 @@
 {
   inputs = {
     lazy-nvim = {
-      url = "github:folke/lazy.nvim/refs/tags/v11.17.5";
+      url = "github:folke/lazy.nvim/refs/tags/v11.17.6";
       flake = false;
     };
     blink-cmp = {
